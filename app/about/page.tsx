@@ -27,7 +27,7 @@ export default function AboutPage() {
     <Container>
       <PageHeader title="Tentang Saya">
         <div className="grid items-start gap-6 min-[768px]:grid-cols-[96px_minmax(0,1fr)] min-[768px]:gap-8">
-          <Avatar name={site.name} size="lg" />
+          <Avatar name={site.name} src="/avatar.webp" size="lg" />
           <div className="grid max-w-[68ch] gap-4 text-base leading-[1.75] text-text-secondary">
             {about.intro.map((paragraph, index) => (
               <p key={paragraph} className={index === 0 ? "text-text" : ""}>

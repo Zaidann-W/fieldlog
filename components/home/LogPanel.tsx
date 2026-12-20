@@ -1,3 +1,4 @@
+import { Avatar } from "@/components/ui/Avatar";
 import type { JourneyEntry } from "@/types/content";
 
 type LogPanelProps = {
@@ -7,18 +8,6 @@ type LogPanelProps = {
   date: string;
   time: string;
 };
-
-function initials(name: string) {
-  const words = name
-    .replace(/[[\]<>]/g, "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-
-  if (words.length === 0) return "?";
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0]}${words[1][0]}`.toUpperCase();
-}
 
 export function LogPanel({ name, role, entries, date, time }: LogPanelProps) {
   return (
@@ -78,18 +67,13 @@ export function LogPanel({ name, role, entries, date, time }: LogPanelProps) {
       </div>
 
       <div className="flex items-center gap-3.5 border-t border-border bg-surface-2 px-[18px] py-3.5">
-        <span
-          aria-hidden="true"
-          className="grid h-[50px] w-[50px] shrink-0 place-items-center rounded-md border border-border-strong bg-bg font-mono text-base leading-none font-semibold tracking-[-0.02em] text-accent"
-        >
-          {initials(name)}
-        </span>
+        <Avatar name={name} src="/avatar.webp" size="md" />
         <div className="grid gap-0.5">
           <b className="font-mono text-[11px] leading-[1.5] font-medium tracking-[0.06em] text-text-muted uppercase">
             Avatar
           </b>
           <span className="text-xs text-text-secondary">
-            monogram · inisial nama
+            ilustrasi profil
           </span>
         </div>
       </div>
