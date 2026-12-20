@@ -37,7 +37,7 @@ export function CertificatesPreview({
         <EmptyState
           icon={Award}
           title="Sertifikat sedang ditambahkan"
-          description="Sertifikat yang sudah terverifikasi akan muncul di sini."
+          description="Sertifikat yang sudah dikumpulkan akan muncul di sini."
         />
       ) : (
         <>
@@ -77,8 +77,8 @@ export function CertificatesPreview({
                       {meta}
                     </p>
                   </div>
-                  <div className="col-start-2 row-start-2 justify-self-start min-[640px]:col-start-3 min-[640px]:row-start-1 min-[640px]:justify-self-end">
-                    {verifyUrl ? (
+                  {verifyUrl ? (
+                    <div className="col-start-2 row-start-2 justify-self-start min-[640px]:col-start-3 min-[640px]:row-start-1 min-[640px]:justify-self-end">
                       <a
                         href={verifyUrl}
                         target="_blank"
@@ -91,19 +91,12 @@ export function CertificatesPreview({
                           aria-hidden="true"
                         />
                       </a>
-                    ) : (
-                      <span className="font-mono text-xs leading-[1.6] text-text-muted">
-                        Verifikasi belum tersedia
-                      </span>
-                    )}
-                  </div>
+                    </div>
+                  ) : null}
                 </li>
               );
             })}
           </ul>
-          <p className="mt-3.5 font-mono text-xs leading-[1.6] text-text-muted">
-            {"// verifikasi ditautkan ke sumber resmi bila tersedia"}
-          </p>
         </>
       )}
     </section>

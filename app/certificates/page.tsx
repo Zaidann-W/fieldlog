@@ -114,9 +114,6 @@ export default async function CertificatesPage({
           ) : (
             <>
               <CertificateGrid items={items} />
-              <p className="mt-6 font-mono text-xs leading-[1.6] text-text-muted">
-                {"// Tautan verifikasi mengarah ke sumber resmi penerbit bila tersedia."}
-              </p>
             </>
           )}
         </div>

@@ -90,8 +90,8 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
       </div>
 
       <div className="mt-auto pt-6">
-        <div className="flex items-center justify-between gap-4 border-t border-border pt-4">
-          {verifyUrl ? (
+        {verifyUrl ? (
+          <div className="flex items-center justify-between gap-4 border-t border-border pt-4">
             <a
               href={verifyUrl}
               target="_blank"
@@ -104,12 +104,8 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
                 aria-hidden="true"
               />
             </a>
-          ) : (
-            <span className="font-mono text-xs leading-none text-text-muted">
-              Verifikasi belum tersedia
-            </span>
-          )}
-        </div>
+          </div>
+        ) : null}
       </div>
     </article>
   );
