@@ -68,14 +68,9 @@ export function LogPanel({ name, role, entries, date, time }: LogPanelProps) {
 
       <div className="flex items-center gap-3.5 border-t border-border bg-surface-2 px-[18px] py-3.5">
         <Avatar name={name} src="/avatar.webp" size="md" />
-        <div className="grid gap-0.5">
-          <b className="font-mono text-[11px] leading-[1.5] font-medium tracking-[0.06em] text-text-muted uppercase">
-            Avatar
-          </b>
-          <span className="text-xs text-text-secondary">
-            ilustrasi profil
-          </span>
-        </div>
+        <b className="font-mono text-[11px] leading-[1.5] font-medium tracking-[0.06em] text-text-muted uppercase">
+          Avatar
+        </b>
       </div>
     </aside>
   );
