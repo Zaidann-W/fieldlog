@@ -121,7 +121,7 @@ export default async function WriteUpPage({ params }: WriteUpPageProps) {
           ]}
         />
 
-        <div className="grid items-start gap-10 py-10 min-[1024px]:grid-cols-[minmax(0,1fr)_240px] min-[1024px]:gap-14 min-[1024px]:py-14">
+        <div className="grid gap-10 py-10 min-[1024px]:grid-cols-[minmax(0,1fr)_240px] min-[1024px]:gap-14 min-[1024px]:py-14">
           <article className="min-w-0 max-w-[68ch]">
             <ArticleHeader meta={writeUp} />
             <TableOfContents headings={toc} variant="mobile" />
