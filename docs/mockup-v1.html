@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Portfolio Cyber Security Enthusiast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f14; --surface: #11161d; --surface-2: #161c24;
+    --border: #232b36; --border-strong: #303a47;
+    --text: #e6edf3; --secondary: #9ba7b4; --muted: #7a8796;
+    --accent: #2ee59d; --accent-hover: #5cf0b5; --accent-dim: #1fa873;
+    --accent-soft: rgb(46 229 157 / .08); --on-accent: #04140c;
+    --warning: #f2c14e; --danger: #ff6b6b;
+    --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/26px var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1152px; margin: 0 auto; padding: 0 32px; }
+  .mono { font-family: var(--mono); }
+  .muted { color: var(--muted); }
+  .secondary { color: var(--secondary); }
+
+  /* doc-only toolbar */
+  .toolbar { position: fixed; right: 20px; bottom: 20px; z-index: 100; display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / .4); }
+  .toolbar button { font: 500 12px/1 var(--mono); color: var(--secondary); background: transparent; border: 0; border-radius: 6px; padding: 9px 12px; cursor: pointer; }
+  .toolbar button.active { background: var(--accent-soft); color: var(--accent); }
+
+  /* skip link */
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; font-weight: 600; z-index: 200; }
+  .skip:focus { left: 8px; }
+
+  /* navbar */
+  .nav { position: sticky; top: 0; z-index: 50; height: 64px; background: rgb(11 15 20 / .8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav .container { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font: 600 14px/1 var(--mono); }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; }
+  .nav-links a { color: var(--secondary); transition: color .15s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); padding: 21px 0; }
+  .nav-menu { display: none; background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 8px 10px; font: 500 12px/1 var(--mono); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; padding: 96px 0 80px; }
+  .eyebrow { margin: 0 0 16px; font: 500 12px/16px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: "$ "; color: var(--accent-dim); }
+  h1 { margin: 0 0 12px; font-size: clamp(40px, 6vw, 60px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; }
+  .role { margin: 0 0 20px; font-size: 20px; line-height: 30px; font-weight: 500; color: var(--accent); }
+  .lead { margin: 0 0 24px; max-width: 52ch; color: var(--secondary); }
+  .badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px; padding: 4px 10px; border: 1px solid rgb(242 193 78 / .4); border-radius: 4px; background: rgb(242 193 78 / .08); color: var(--warning); font: 500 12px/16px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warning); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 8px; font: 500 14px/1 var(--sans); border: 1px solid transparent; cursor: pointer; transition: background .15s, border-color .15s, color .15s, transform .15s; }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { border-color: var(--border-strong); color: var(--text); }
+  .btn-secondary:hover { border-color: var(--accent-dim); color: var(--accent); }
+  .btn-ghost { color: var(--secondary); padding: 0 8px; }
+  .btn-ghost:hover { color: var(--accent); }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid rgb(46 229 157 / .6); outline-offset: 2px; border-radius: 6px; }
+
+  .hero-side { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .avatar { width: 224px; height: 224px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border-strong); display: grid; place-items: center; font: 600 56px/1 var(--mono); color: var(--accent); letter-spacing: -.04em; }
+  .avatar-note { font: 400 12px/16px var(--mono); color: var(--muted); }
+
+  /* sections */
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+  .section-head h2 { margin: 0 0 8px; font-size: 30px; line-height: 38px; font-weight: 600; letter-spacing: -.02em; }
+  .section-head p { margin: 0; color: var(--secondary); max-width: 56ch; }
+  .section-head .eyebrow { margin-bottom: 10px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { display: flex; flex-direction: column; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; transition: border-color .15s, transform .15s var(--ease); }
+  .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .card .meta { margin-bottom: 12px; font: 400 12px/16px var(--mono); color: var(--muted); }
+  .card h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; }
+  .card p { margin: 0 0 20px; font-size: 14px; line-height: 22px; color: var(--secondary); flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font: 400 12px/16px var(--mono); color: var(--secondary); border: 1px solid var(--border); border-radius: 4px; padding: 3px 8px; }
+  .tag:hover { color: var(--accent); border-color: var(--accent-dim); }
+
+  .focus-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .focus { padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .focus .idx { font: 400 12px/16px var(--mono); color: var(--accent-dim); }
+  .focus h3 { margin: 10px 0 6px; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .focus p { margin: 0; font-size: 14px; line-height: 22px; color: var(--secondary); }
+
+  /* timeline */
+  .timeline { margin: 0; padding: 0 0 0 24px; list-style: none; border-left: 1px solid var(--border); display: grid; gap: 32px; max-width: 720px; }
+  .timeline li { position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: -29px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+  .timeline li.ongoing::before { background: var(--warning); }
+  .timeline .when { font: 400 12px/16px var(--mono); color: var(--muted); }
+  .timeline h3 { margin: 4px 0 4px; font-size: 18px; line-height: 28px; font-weight: 600; }
+  .timeline p { margin: 0 0 10px; font-size: 14px; line-height: 22px; color: var(--secondary); }
+  .badge-done { display: inline-block; margin-left: 8px; padding: 1px 6px; border: 1px solid var(--accent-dim); border-radius: 4px; background: var(--accent-soft); color: var(--accent); font: 500 10px/14px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .badge-ongoing { display: inline-block; margin-left: 8px; padding: 1px 6px; border: 1px solid rgb(242 193 78 / .4); border-radius: 4px; background: rgb(242 193 78 / .08); color: var(--warning); font: 500 10px/14px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 48px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .cta h2 { margin: 0 0 8px; font-size: 30px; line-height: 38px; font-weight: 600; letter-spacing: -.02em; }
+  .cta p { margin: 0; color: var(--secondary); max-width: 48ch; }
+
+  /* footer */
+  footer { border-top: 1px solid var(--border); padding: 48px 0; color: var(--muted); font-size: 14px; }
+  .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 32px; }
+  .footer-grid h4 { margin: 0 0 12px; font: 500 12px/16px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .footer-grid p { margin: 0 0 8px; }
+  .footer-grid a { display: block; margin-bottom: 6px; color: var(--secondary); }
+  .footer-grid a:hover { color: var(--text); }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); font: 400 12px/16px var(--mono); }
+
+  /* article view */
+  .article-view { display: none; }
+  body.show-article .home-view { display: none; }
+  body.show-article .article-view { display: block; }
+  .article-wrap { display: grid; grid-template-columns: minmax(0, 68ch) 240px; gap: 64px; justify-content: center; padding: 48px 0 80px; }
+  .breadcrumb { font: 400 12px/16px var(--mono); color: var(--muted); margin-bottom: 32px; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .article-head h1 { margin-bottom: 16px; font-size: clamp(32px, 4.5vw, 44px); line-height: 1.12; }
+  .article-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font: 400 12px/16px var(--mono); color: var(--muted); margin-bottom: 24px; }
+  .article-head .tags { margin-bottom: 40px; }
+  .prose h2 { margin: 48px 0 16px; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.02em; }
+  .prose h3 { margin: 32px 0 12px; font-size: 20px; line-height: 28px; font-weight: 600; }
+  .prose p { margin: 0 0 20px; color: var(--secondary); }
+  .prose ul { margin: 0 0 20px; padding-left: 22px; color: var(--secondary); }
+  .prose li { margin-bottom: 8px; }
+  .prose code { font: 400 13px/20px var(--mono); background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; color: var(--accent-hover); }
+  .prose blockquote { margin: 0 0 20px; padding-left: 16px; border-left: 2px solid var(--accent-dim); color: var(--secondary); }
+  .code { position: relative; margin: 0 0 24px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .code-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); font: 400 12px/16px var(--mono); color: var(--muted); }
+  .copy { background: transparent; border: 0; color: var(--muted); font: 500 12px/16px var(--mono); cursor: pointer; padding: 4px 6px; border-radius: 4px; }
+  .copy:hover { color: var(--accent); background: var(--accent-soft); }
+  .code pre { margin: 0; padding: 16px; overflow-x: auto; font: 400 13px/22px var(--mono); color: var(--secondary); }
+  .code .c { color: var(--accent); }
+  .code .k { color: var(--accent-hover); }
+  .code .m { color: var(--muted); }
+  .toc { position: sticky; top: 96px; align-self: start; font-size: 14px; }
+  .toc h4 { margin: 0 0 12px; font: 500 12px/16px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .toc a { display: block; padding: 5px 0 5px 12px; border-left: 1px solid var(--border); color: var(--secondary); line-height: 22px; }
+  .toc a:hover { color: var(--text); }
+  .toc a.active { color: var(--accent); border-left-color: var(--accent); }
+  .toc a.sub { padding-left: 24px; font-size: 13px; }
+  .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border); }
+  .post-nav a { padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; transition: border-color .15s; }
+  .post-nav a:hover { border-color: var(--border-strong); }
+  .post-nav small { display: block; margin-bottom: 4px; font: 400 12px/16px var(--mono); color: var(--muted); }
+  .post-nav strong { font-weight: 600; font-size: 15px; line-height: 22px; }
+  .post-nav a.next { text-align: right; }
+
+  @media (max-width: 1023px) {
+    .hero { grid-template-columns: 1fr; padding: 64px 0 56px; gap: 40px; }
+    .hero-side { align-items: flex-start; }
+    .avatar { width: 160px; height: 160px; font-size: 40px; }
+    .focus-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .article-wrap { grid-template-columns: minmax(0, 68ch); gap: 0; }
+    .toc { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 767px) {
+    .container { padding: 0 24px; }
+    .nav-links { display: none; }
+    .nav-menu { display: block; }
+    .grid-3, .focus-grid { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; align-items: flex-start; }
+    .cta { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; }
+    .post-nav { grid-template-columns: 1fr; }
+    .post-nav a.next { text-align: left; }
+    section { padding: 56px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke konten</a>
+
+<!-- ================= HOME ================= -->
+<div class="home-view">
+  <header class="nav">
+    <div class="container">
+      <a class="logo" href="#"><span>~/</span>handle</a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="active" href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Journey</a>
+        <a href="#">Write-ups</a>
+        <a href="#">Certificates</a>
+        <a href="#">Contact</a>
+      </nav>
+      <button class="nav-menu" type="button">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="hero" style="border-top:0">
+        <div>
+          <p class="eyebrow">whoami</p>
+          <h1>Nama Depan</h1>
+          <p class="role">Cyber Security Enthusiast</p>
+          <p class="lead">Pelajar RPL kelas 11 yang belajar cyber security dari dasar. Saya mendokumentasikan lab, CTF, dan kursus yang saya selesaikan — termasuk yang masih berjalan.</p>
+          <span class="badge"><span class="dot"></span> sedang belajar: web security</span>
+          <div class="actions">
+            <a class="btn btn-primary" href="#">Lihat Write-ups</a>
+            <a class="btn btn-secondary" href="#">Tentang Saya</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="avatar" aria-label="Placeholder avatar monogram">ND</div>
+          <span class="avatar-note">// avatar final menyusul</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:10px">01 — Fokus</p>
+            <h2>Yang sedang saya pelajari</h2>
+            <p>Topik yang saya tekuni sekarang. Label status dipakai apa adanya.</p>
+          </div>
+        </div>
+        <div class="focus-grid">
+          <div class="focus"><span class="idx">01</span><h3>Linux &amp; Command Line</h3><p>Navigasi filesystem, permission, dan proses di lingkungan lab.</p></div>
+          <div class="focus"><span class="idx">02</span><h3>Networking</h3><p>Dasar TCP/IP, DNS, dan cara membaca traffic.</p></div>
+          <div class="focus"><span class="idx">03</span><h3>Web Security</h3><p>Memahami input, authentication, dan kesalahan umum konfigurasi web.</p></div>
+          <div class="focus"><span class="idx">04</span><h3>CTF &amp; Lab</h3><p>Latihan terarah di lab legal, mencatat proses dan pelajaran.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:10px">02 — Write-ups</p>
+            <h2>Catatan belajar terbaru</h2>
+            <p>Proses, keputusan, dan pelajaran dari lab serta CTF.</p>
+          </div>
+          <a class="btn btn-ghost" href="#">Semua write-ups →</a>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="#">
+            <span class="meta">2026-11 · LAB · 6 MENIT</span>
+            <h3>Latihan Dasar Linux: Permission dan Proses</h3>
+            <p>Kenapa <code>chmod 777</code> bukan jalan keluar, dan cara membaca izin file dengan benar.</p>
+            <div class="tags"><span class="tag">linux</span><span class="tag">fundamentals</span></div>
+          </a>
+          <a class="card" href="#">
+            <span class="meta">2026-10 · CTF · 9 MENIT</span>
+            <h3>CTF Pertama: Membaca Soal dengan Tenang</h3>
+            <p>Catatan proses, kesalahan, dan cara saya memecah masalah menjadi langkah kecil.</p>
+            <div class="tags"><span class="tag">ctf</span><span class="tag">web-security</span></div>
+          </a>
+          <a class="card" href="#">
+            <span class="meta">2026-09 · NOTES · 5 MENIT</span>
+            <h3>Dasar DNS yang Sering Terlewat</h3>
+            <p>Rangkuman jenis record dan alur resolusi yang saya pakai saat belajar networking.</p>
+            <div class="tags"><span class="tag">networking</span><span class="tag">fundamentals</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:10px">03 — Journey</p>
+            <h2>Milestone terakhir</h2>
+            <p>Kronologi kursus, lab, dan CTF. Detail teknis ada di write-up.</p>
+          </div>
+          <a class="btn btn-ghost" href="#">Lihat journey →</a>
+        </div>
+        <ul class="timeline">
+          <li>
+            <div class="when">2026-11</div>
+            <h3>Lab Dasar Linux <span class="badge-done">Selesai</span></h3>
+            <p>Latihan navigasi filesystem, permission, dan manajemen proses.</p>
+            <div class="tags"><span class="tag">linux</span><span class="tag">command-line</span></div>
+          </li>
+          <li>
+            <div class="when">2026-11</div>
+            <h3>Kelas Dasar Jaringan <span class="badge-ongoing">Berlangsung</span></h3>
+            <p>Memahami model TCP/IP dan membaca traffic dengan tools sederhana.</p>
+            <div class="tags"><span class="tag">networking</span></div>
+          </li>
+          <li class="ongoing">
+            <div class="when">2026-10</div>
+            <h3>CTF Pemula <span class="badge-done">Selesai</span></h3>
+            <p>Menyelesaikan beberapa challenge web dasar bersama tim.</p>
+            <div class="tags"><span class="tag">ctf</span><span class="tag">web-security</span></div>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:10px">04 — Certificates</p>
+            <h2>Bukti eksternal</h2>
+            <p>Sertifikat dengan tautan verifikasi ke sumber resmi.</p>
+          </div>
+          <a class="btn btn-ghost" href="#">Semua sertifikat →</a>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="meta">2026-10 · [ISSUER]</span>
+            <h3>Dasar Keamanan Web</h3>
+            <p>Credential ID: <span class="mono" style="font-size:12px">XXXX-XXXX</span></p>
+            <div class="tags" style="margin-bottom:16px"><span class="tag">web-security</span></div>
+            <a class="btn btn-secondary" style="align-self:flex-start;height:36px;font-size:13px" href="#">Verifikasi ↗</a>
+          </div>
+          <div class="card">
+            <span class="meta">2026-08 · [ISSUER]</span>
+            <h3>Linux Fundamentals</h3>
+            <p>Credential ID: <span class="mono" style="font-size:12px">XXXX-XXXX</span></p>
+            <div class="tags" style="margin-bottom:16px"><span class="tag">linux</span></div>
+            <a class="btn btn-secondary" style="align-self:flex-start;height:36px;font-size:13px" href="#">Verifikasi ↗</a>
+          </div>
+          <div class="card">
+            <span class="meta">2026-06 · [ISSUER]</span>
+            <h3>Networking Basics</h3>
+            <p>Credential ID: <span class="mono" style="font-size:12px">XXXX-XXXX</span></p>
+            <div class="tags" style="margin-bottom:16px"><span class="tag">networking</span></div>
+            <a class="btn btn-secondary" style="align-self:flex-start;height:36px;font-size:13px" href="#">Verifikasi ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section style="border-top:0;padding-top:24px">
+        <div class="cta">
+          <div>
+            <h2>Terbuka untuk diskusi dan mentorship</h2>
+            <p>Punya rekomendasi lab, CTF, atau ingin berbagi catatan belajar? Kirim pesan lewat form kontak.</p>
+          </div>
+          <a class="btn btn-primary" href="#">Hubungi Saya</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:12px"><span>~/</span>handle</div>
+          <p>Learning log cyber security seorang pelajar SMK. Bukti proses, bukan klaim.</p>
+        </div>
+        <div>
+          <h4>Halaman</h4>
+          <a href="#">Home</a><a href="#">About</a><a href="#">Journey</a>
+          <a href="#">Write-ups</a><a href="#">Certificates</a><a href="#">Contact</a>
+        </div>
+        <div>
+          <h4>Kontak</h4>
+          <a href="#">GitHub ↗</a><a href="#">LinkedIn ↗</a><a href="#">Sosial lain ↗</a>
+          <p class="mono" style="font-size:12px;margin-top:12px;color:var(--muted)">status: open to learning</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nama Depan</span>
+        <span>Dibangun dengan Next.js · Tailwind CSS · Vercel</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= ARTICLE ================= -->
+<div class="article-view">
+  <header class="nav">
+    <div class="container">
+      <a class="logo" href="#"><span>~/</span>handle</a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#">Home</a><a href="#">About</a><a href="#">Journey</a>
+        <a class="active" href="#">Write-ups</a><a href="#">Certificates</a><a href="#">Contact</a>
+      </nav>
+      <button class="nav-menu" type="button">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="article-wrap">
+        <article>
+          <p class="breadcrumb"><a href="#">Write-ups</a> / Latihan Dasar Linux</p>
+          <header class="article-head">
+            <h1>Latihan Dasar Linux: Permission dan Proses</h1>
+            <div class="article-meta">
+              <span>2026-11-10</span><span>·</span><span>6 menit baca</span><span>·</span><span>LAB</span>
+            </div>
+            <div class="tags">
+              <a class="tag" href="#">linux</a><a class="tag" href="#">fundamentals</a>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p>Ini catatan dari lab pertama yang saya kerjakan untuk memahami izin file dan proses di Linux. Fokusnya bukan menghafal perintah, tapi mengerti kenapa hasilnya begitu.</p>
+
+            <h2 id="konteks">Konteks</h2>
+            <p>Di lab ini saya diberi direktori berisi file dengan izin yang berbeda-beda. Tujuannya memperbaiki file yang tidak bisa diakses tanpa membuka akses berlebihan.</p>
+
+            <h2 id="proses">Proses</h2>
+            <h3 id="membaca-izin">Membaca izin file</h3>
+            <p>Langkah pertama selalu melihat kondisi awal sebelum mengubah apa pun.</p>
+
+            <div class="code">
+              <div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="m"># lihat izin dan pemilik</span>
+<span class="c">ls</span> -la /lab/files
+<span class="m"># -rw-r----- 1 labuser labgroup 128 Nov 10 09:00 notes.txt</span></pre>
+            </div>
+
+            <p>Dari output, <code>notes.txt</code> hanya bisa dibaca pemilik dan grup. Saya sempat tergoda memakai <code>chmod 777</code>, tapi itu membuka akses tulis ke semua orang.</p>
+
+            <blockquote>Aturan yang saya pegang: beri izin minimum yang masih membuat pekerjaan selesai.</blockquote>
+
+            <h3 id="proses-berjalan">Melihat proses berjalan</h3>
+            <p>Bagian kedua lab meminta saya menemukan proses yang memegang file. Perintah <code>ps</code> dan <code>lsof</code> cukup untuk melihat siapa yang membuka file tersebut.</p>
+
+            <div class="code">
+              <div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="c">lsof</span> /lab/files/notes.txt
+<span class="c">ps</span> aux | <span class="k">grep</span> labapp</pre>
+            </div>
+
+            <h2 id="pelajaran">Pelajaran</h2>
+            <ul>
+              <li>Selalu cek izin dan pemilik sebelum mengubah apa pun.</li>
+              <li>Gunakan grup untuk berbagi akses, bukan izin untuk semua orang.</li>
+              <li>Catat perintah yang gagal; biasanya di situ letak pemahaman yang hilang.</li>
+            </ul>
+
+            <h2 id="referensi">Referensi</h2>
+            <p>Dokumentasi resmi dan halaman manual (<code>man chmod</code>, <code>man ps</code>).</p>
+          </div>
+
+          <nav class="post-nav" aria-label="Artikel lain">
+            <a href="#"><small>← Sebelumnya</small><strong>Dasar DNS yang Sering Terlewat</strong></a>
+            <a class="next" href="#"><small>Berikutnya →</small><strong>CTF Pertama: Membaca Soal dengan Tenang</strong></a>
+          </nav>
+        </article>
+
+        <aside class="toc" aria-label="Daftar isi">
+          <h4>Daftar isi</h4>
+          <a class="active" href="#konteks">Konteks</a>
+          <a href="#proses">Proses</a>
+          <a class="sub" href="#membaca-izin">Membaca izin file</a>
+          <a class="sub" href="#proses-berjalan">Melihat proses berjalan</a>
+          <a href="#pelajaran">Pelajaran</a>
+          <a href="#referensi">Referensi</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:0">
+        <span>© 2026 Nama Depan</span>
+        <span>Dibangun dengan Next.js · Tailwind CSS · Vercel</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="toolbar" role="group" aria-label="Ganti tampilan mockup">
+  <button type="button" data-view="home" class="active">Home</button>
+  <button type="button" data-view="article">Artikel</button>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.toolbar button');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    document.body.classList.toggle('show-article', btn.dataset.view === 'article');
+    buttons.forEach(b => b.classList.toggle('active', b === btn));
+    window.scrollTo(0, 0);
+  }));
+  document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+    const code = btn.closest('.code').querySelector('pre').innerText;
+    try { await navigator.clipboard.writeText(code); btn.textContent = 'Copied'; } catch { btn.textContent = 'Gagal'; }
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+  }));
+</script>
+</body>
+</html>

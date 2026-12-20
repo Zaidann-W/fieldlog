@@ -1,0 +1,64 @@
+export type WriteUpCategory = "lab" | "ctf" | "tutorial" | "notes";
+
+export type WriteUpFrontmatter = {
+  title: string;
+  description: string;
+  date: string;
+  updated?: string;
+  tags: string[];
+  category: WriteUpCategory;
+  draft: boolean;
+  featured: boolean;
+  repo?: string;
+  source?: string;
+};
+
+export type WriteUpMeta = WriteUpFrontmatter & {
+  slug: string;
+  readingTime: number;
+};
+
+export type WriteUp = WriteUpMeta & {
+  content: string;
+};
+
+export type JourneyCategory =
+  | "course"
+  | "lab"
+  | "ctf"
+  | "competition"
+  | "project"
+  | "seminar";
+export type JourneyStatus = "completed" | "in-progress";
+
+export type JourneyEntry = {
+  id: string;
+  title: string;
+  category: JourneyCategory;
+  status: JourneyStatus;
+  startDate: string;
+  endDate?: string;
+  provider?: string;
+  summary: string;
+  skills: string[];
+  relatedWriteUps?: string[];
+  link?: string;
+};
+
+export type Certificate = {
+  id: string;
+  title: string;
+  issuer: string;
+  issueDate: string;
+  credentialId?: string;
+  verifyUrl?: string;
+  skills: string[];
+  thumbnail?: string;
+  thumbnailBack?: string;
+};
+
+export type TocItem = {
+  id: string;
+  text: string;
+  level: 2 | 3;
+};

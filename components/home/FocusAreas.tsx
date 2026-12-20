@@ -1,0 +1,47 @@
+import { StatusLabel } from "@/components/ui/StatusLabel";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import type { FocusArea } from "@/lib/site";
+
+type FocusAreasProps = {
+  areas: readonly FocusArea[];
+};
+
+const tones = {
+  aktif: "accent",
+  dasar: "muted",
+  latihan: "warning",
+} as const;
+
+export function FocusAreas({ areas }: FocusAreasProps) {
+  return (
+    <section
+      aria-labelledby="fokus-heading"
+      className="py-16 min-[900px]:py-[88px]"
+    >
+      <SectionHeading
+        id="fokus-heading"
+        title="Yang sedang saya pelajari"
+        description="Fokus saat ini. Label status dipakai apa adanya. Belum ada yang saya klaim lebih dari kenyataan."
+      />
+
+      <ul className="border-t border-border">
+        {areas.map((area) => (
+          <li
+            key={area.title}
+            className="grid gap-1.5 border-b border-border py-5 transition-colors duration-150 hover:bg-[linear-gradient(90deg,var(--color-accent-soft),transparent_60%)] min-[640px]:grid-cols-[112px_240px_minmax(0,1fr)] min-[640px]:items-baseline min-[640px]:gap-6 min-[640px]:py-6"
+          >
+            <StatusLabel tone={tones[area.status]}>
+              {area.status}
+            </StatusLabel>
+            <h3 className="text-[19px] leading-[1.35] font-medium tracking-[-0.015em] text-text">
+              {area.title}
+            </h3>
+            <p className="max-w-[52ch] text-[15px] leading-[1.65] text-text-secondary">
+              {area.description}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

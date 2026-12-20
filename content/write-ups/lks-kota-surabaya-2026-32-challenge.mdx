@@ -1,0 +1,194 @@
+---
+title: "LKS Kota Surabaya 2026: Catatan 32 Challenge CTF"
+description: "Catatan mengerjakan 32 challenge LKS Kota Surabaya 2026: forensic, web exploit, kriptografi, misc, OSINT, dan reverse engineering."
+date: "2026-12-16"
+updated: "2026-12-19"
+tags: ["ctf", "lks", "forensic", "web-security", "osint"]
+category: "ctf"
+draft: false
+featured: true
+---
+
+Pada Desember 2026 saya mengikuti LKS Kota Surabaya 2026 bersama satu rekan tim. Kompetisi ini berisi 32 challenge yang dibagi ke dalam enam kategori: Forensic, Web Exploit, Kriptografi, Misc, OSINT, dan Reverse Engineering.
+
+Semua challenge berhasil kami selesaikan. Catatan ini merangkum cara kami mengerjakannya, termasuk perintah dan payload yang dipakai. Semua target adalah lingkungan lab kompetisi.
+
+## Ringkasan kategori
+
+- **Forensic (4):** metadata, berkas tersembunyi, string di biner, dan analisis access log.
+- **Web Exploit (12):** source code, robots.txt, header HTTP, cookie, direktori, SQL injection, XSS, template injection, IDOR, unggah berkas, dan parameter peran.
+- **Kriptografi (5):** ROT13, Base64, hex, dan Atbash.
+- **Misc (3):** flag di deskripsi, QR code, dan kode Morse.
+- **OSINT (6):** legenda citra, berkas JSON, record DNS, arsip HTML, peta, dan riwayat git.
+- **Reverse Engineering (2):** analisis string pada berkas ELF.
+
+## Forensic
+
+**FOR-01 · Metadata Foto.** Soal memberi sebuah foto dokumentasi dan meminta informasi yang tidak terlihat di gambar. Saya menjalankan `exiftool` pada berkas foto, lalu membaca semua metadata yang tersimpan. Flag ada di salah satu nilai metadata tersebut.
+
+Flag: `LKS{metadata_foto_efdff537}`
+
+**FOR-02 · Ekstensi Menipu.** Berkas bernama `foto_liburan.jpg` tidak bisa dibuka sebagai gambar. Saya menjalankan `binwalk -e` untuk mengekstrak isi berkas. Hasil ekstraksi berisi sebuah folder dengan `readme` dan `flag.txt`. Membaca `flag.txt` dengan `strings` langsung menemukan flag.
+
+Flag: `LKS{ekstensi_menipu_b1391ee7}`
+
+**FOR-03 · Teks Terselip.** Soal memberi biner `aplikasi.bin` yang menyimpan flag mentah. Saya menjalankan `strings` lalu menyaring hasilnya dengan `grep`:
+
+```bash
+strings aplikasi.bin | grep 'LKS'
+```
+
+Flag muncul sebagai teks biasa di dalam biner.
+
+Flag: `LKS{teks_terselip_5f244536}`
+
+**FOR-10 · Jejak di Log.** Berkas access log berisi ribuan baris. Deskripsi soal menyebut ada penyerang yang memasang web shell lalu menjalankan perintah untuk menyimpan flag. Saya mencari string `LKS` dalam bentuk Base64, yaitu `TEtT`, lalu menelusuri baris log yang memuatnya. Dari sana saya menemukan potongan Base64 yang lebih panjang dan mendekodenya dengan CyberChef.
+
+Flag: `LKS{jejak_di_log_baeeb6eb}`
+
+## Web Exploit
+
+**WEB-01 · Intip Sumber.** Halaman profil tidak menampilkan apa pun yang mencurigakan. Saya membuka source code halaman dengan `Ctrl+U`, lalu membaca komentar dan atribut yang tidak tampil di layar. Flag ada di dalam source code.
+
+Flag: `LKS{intip_sumber_d4248892}`
+
+**WEB-02 · Robot Pemalas.** Saya membuka `/robots.txt` pada situs target. Berkas itu mencantumkan jalur `/admin-rahasia` yang seharusnya tidak dijelajahi mesin pencari. Saya membuka jalur tersebut dan menemukan flag.
+
+Flag: `LKS{robot_pemalas_04f2ea4d}`
+
+**WEB-03 · Header Rahasia.** Halaman status tidak menampilkan flag di body. Saya memeriksa header respons HTTP dengan `curl -I`:
+
+```bash
+curl -I http://<target>/w03
+```
+
+Flag ada pada header respons `X-Flag-Lks`.
+
+Flag: `LKS{header_rahasia_fd9ddcbc}`
+
+**WEB-04 · Cookie Manis.** Area pengguna memakai cookie untuk menentukan peran. Di browser saya melihat nilai cookie peran masih `user`, lalu mengubahnya menjadi `admin` dan memuat ulang halaman. Flag muncul setelah peran berubah.
+
+Flag: `LKS{cookie_manis_d966d726}`
+
+**WEB-05 · Komentar Developer.** Halaman tentang kami menyimpan sisa kode developer di JavaScript. Saya membuka source code halaman, menemukan string Base64 di dalam komentar atau kode JavaScript, lalu mendekodenya.
+
+Flag: `LKS{komentar_developer_d029c95c}`
+
+**WEB-06 · Direktori Lupa.** Ada direktori `/files` yang terbuka tanpa proteksi dan menampilkan daftar berkas. Saya membuka direktori tersebut, melihat beberapa berkas teks, lalu membuka `catatan.txt`. Flag ada di dalam berkas itu.
+
+Flag: `LKS{direktori_lupa_6a9ef28e}`
+
+**WEB-07 · Login Bocor.** Formulir login menyusun kueri SQL dari input pengguna. Saya mengisi kolom login dengan payload berikut:
+
+```sql
+' OR 1=1--
+```
+
+Payload itu membuat kondisi login selalu benar. Saya berhasil masuk sebagai admin dan mendapatkan flag.
+
+Flag: `LKS{login_bocor_fc87e02d}`
+
+**WEB-10 · Buku Tamu Berbahaya.** Buku tamu menerima pesan dari pengunjung. Saya mengirim payload ekspresi template `{{7*7}}` lewat form. Server mengevaluasi ekspresi tersebut dan menampilkan flag.
+
+Flag: `LKS{buku_tamu_berbahaya_7c511b11}`
+
+**WEB-11 · Nomor Pesanan Orang.** Halaman nota memakai parameter `id` tanpa memeriksa pemilik nota. Nota dengan `id=1` dan `id=2` bisa dibuka. Saya menaikkan nilainya menjadi `id=3`, lalu halaman menampilkan nota milik panitia beserta flag.
+
+Flag: `LKS{nomor_pesanan_orang_73bb19ab}`
+
+**WEB-09 · Pesan Berbalas.** Form pesan mencetak kembali input tanpa disanitasi. Saya mengirim payload `<script>alert(1)</script>`. Alert muncul, dan setelah ditutup flag tampil di halaman.
+
+Flag: `LKS{pesan_berbalas_8c92f071}`
+
+**WEB-13 · Unggah Foto Profil.** Pemeriksaan ekstensi berkas hanya melihat bagian pertama setelah titik. Berkas bernama `shell.jpg.php` lolos pemeriksaan, tetapi tetap dieksekusi oleh server. Saya membuka berkas tersebut melalui halaman unggah dan mendapatkan flag.
+
+Flag: `LKS{unggah_foto_profil_08e3ea48}`
+
+**WEB-18 · Naik Pangkat.** Endpoint pengajuan peran menerima parameter `peran` tanpa memeriksa hak pengguna. Saya mencoba `/w18/naikkan?peran=peserta`, lalu mengganti nilainya menjadi `admin`. Peran berubah dan flag muncul.
+
+Flag: `LKS{naik_pangkat_f6f271e5}`
+
+## Kriptografi
+
+**CRY-01 · Sandi Pramuka.** Berkas berisi teks acak. Saya memasukkannya ke CyberChef lalu memakai recipe Rot13 Brute Force untuk melihat semua kemungkinan pergeseran huruf. Salah satu hasilnya adalah flag.
+
+Flag: `LKS{sandi_pramuka_0dd78640}`
+
+**CRY-02 · Basis Enam Puluh Empat.** Teks pada berkas berupa Base64. Saya memakai recipe From Base64 di CyberChef dan langsung mendapatkan flag.
+
+Flag: `LKS{basis_enam_puluh_empat_114ef2ae}`
+
+**CRY-03 · Heksa Tersembunyi.** Berkas hanya berisi angka `0-9` dan huruf `a-f`. Saya memakai recipe From Hex di CyberChef untuk mengubahnya kembali menjadi teks.
+
+Flag: `LKS{heksa_tersembunyi_af8f9e27}`
+
+**CRY-04 · Putar Tiga Belas.** Judul soal menunjukkan ROT13. Saya memakai recipe ROT13 di CyberChef pada teks berkas dan mendapatkan flag.
+
+Flag: `LKS{putar_tiga_belas_142fb0a7}`
+
+**CRY-05 · Cermin Alfabet.** Alfabet dibalik dari A menjadi Z dan seterusnya. Saya menyusun pemetaan A-Z di atas dan Z-A di bawahnya, lalu mencocokkan setiap huruf pada teks berkas secara manual.
+
+Flag: `LKS{cermin_alfabet_50d6f09c}`
+
+## Misc
+
+**MSC-01 · Selamat Datang.** Flag sudah tertulis di deskripsi challenge. Saya menyalinnya apa adanya ke kolom jawaban.
+
+Flag: `LKS{selamat_datang_a54fc071}`
+
+**MSC-02 · Kode Batang.** Berkas gambar berisi QR code. Saya memasukkan gambar ke CyberChef dengan recipe Parse QR Code, lalu membaca flag dari hasilnya.
+
+Flag: `LKS{kode_batang_f51354c7}`
+
+**MSC-03 · Morse di Mana-mana.** Berkas teks berisi kode Morse. Di CyberChef saya memakai recipe From Morse Code, mengubah word delimiter menjadi `/`, lalu mengganti `/` dengan `_` dan menjadikan huruf kecil. Setelah dibungkus format flag, hasilnya menjadi:
+
+Flag: `LKS{morse_di_mana_mana_B4E81133}`
+
+## OSINT
+
+**OSI-11 · Satelit Mengintip.** Format flag adalah `nama_objek_posisi`. Saya membaca `legenda.txt` yang menyebut objek Waduk OWASP di sebelah barat. Nama objek dan posisi diubah ke huruf kecil dengan garis bawah.
+
+Flag: `LKS{waduk_owasp_barat}`
+
+**OSI-04 · Akun Misterius.** Berkas `hasil_osint.json` berisi hasil pencarian username di tiga platform. Semua akun adalah data fiktif buatan panitia. Saya menjalankan `strings` pada berkas JSON. Di bagian bawah muncul bio: "halo, saya Randi Pratama dari SMK Negeri 2 Surabaya". Nama dan sekolah itu diubah ke huruf kecil dengan garis bawah.
+
+Flag: `LKS{randi_pratama_smk_negeri_2_surabaya}`
+
+**OSI-05 · Jejak DNS.** Berkas hasil kueri DNS berisi beberapa record. Saya menjalankan `strings` dan menemukan satu TXT record yang isinya Base64. Saya mendekodenya dengan recipe From Base64 di CyberChef.
+
+Flag: `LKS{txt_record_kunci_owasp}`
+
+**OSI-06 · Arsip Masa Lalu.** Berkas `arsip_2021.html` berisi catatan rilis lama yang disamarkan. Saya menemukan teks yang terbalik, lalu memakai recipe Reverse di CyberChef untuk membacanya.
+
+Flag: `LKS{arsip_lama_tak_pernah_hilang}`
+
+**OSI-07 · Peta Kota.** Petunjuk pada berkas analis menyebut objek Taman Harmoni di petak C3. Format flag meminta `nama_objek_petak`, jadi saya menggabungkan keduanya dalam huruf kecil dengan garis bawah.
+
+Flag: `LKS{taman_harmoni_c3}`
+
+**OSI-08 · Commit Keceplosan.** Berkas `proyek.bundle` adalah git bundle. Saya mengganti namanya agar dikenali, mengekstraknya dengan `binwalk -e`, lalu memeriksa objek-objek git di folder hasil ekstraksi dengan `strings`. Flag muncul di salah satu objek yang diawali `41E`.
+
+Flag: `LKS{git_history_tidak_bohong}`
+
+## Reverse Engineering
+
+**REV-01 · Strings Tak Berbohong.** Berkas ELF 64-bit Linux ini hanya mencetak kalimat yang tidak berguna saat dijalankan. Saya menjalankan `strings` pada berkas dan membaca data yang bisa dicetak. Flag ada di dalamnya.
+
+Flag: `LKS{strings_tak_berbohong_369d4c18}`
+
+**REV-02 · Sandi Tertanam.** Program ELF meminta password sebelum menampilkan flag. Saya menjalankan `strings` dan menemukan password yang tertanam di dalam biner. Setelah memberi izin eksekusi dengan `chmod +x`, saya menjalankan program dan memasukkan password tersebut. Flag muncul.
+
+Flag: `LKS{sandi_tertanam_ab3dadce}`
+
+## Pelajaran
+
+- Baca deskripsi challenge sampai selesai. Format flag dan nama challenge sering memberi petunjuk arah.
+- Kenali berkas dari isinya, bukan hanya dari ekstensi. `exiftool`, `binwalk`, dan `strings` menyelesaikan banyak soal forensic dan reverse engineering.
+- Untuk web, periksa source code, header, cookie, parameter, dan direktori sebelum mencoba payload yang lebih rumit.
+- Encoding seperti Base64, hex, ROT13, Atbash, dan Morse bukan enkripsi. Polanya biasanya terlihat dari nama challenge atau karakter yang muncul.
+- Catat langkah dan flag selama mengerjakan. Catatan itu yang membuat write-up bisa disusun setelah kompetisi selesai.
+- Semua teknik di atas hanya dijalankan di lingkungan lab kompetisi.
+
+## Penutup
+
+Write-up ini disusun dari catatan selama kompetisi. Identitas sekolah dan nama anggota tim sengaja tidak dicantumkan. Kalau ada koreksi atau cara yang lebih rapi, silakan kirim lewat [halaman kontak](/contact).
