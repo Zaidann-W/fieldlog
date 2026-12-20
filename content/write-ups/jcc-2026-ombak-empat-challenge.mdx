@@ -1,0 +1,79 @@
+---
+title: "JCC 2026: Ombak dan Empat Challenge Pembuka"
+description: "Catatan mengerjakan empat challenge JCC 2026 bersama tim Ombak: misc, kriptografi, web exploit, dan forensik."
+date: "2026-09-17"
+tags: ["ctf", "jcc", "crypto", "web-security", "forensic"]
+category: "ctf"
+draft: false
+featured: false
+---
+
+Pada September 2026 saya mengikuti Jatim Cybersecurity Competition (JCC) 2026 bersama tim Ombak dari SMK Negeri 1 Surabaya. Kompetisi ini punya challenge pemanasan di empat kategori: Misc, Crypto, Web, dan Forensics. Catatan ini merangkum empat challenge yang kami selesaikan, termasuk temuan dan cara kerjanya.
+
+## Misc
+
+### Sanity Check
+
+Deskripsi challenge menyebut flag ada di dalam PDF Petunjuk Teknis. Saya membuka PDF yang dibagikan panitia lewat Discord dan guru pembimbing, lalu membaca flag yang tertulis di dalamnya.
+
+Challenge ini murni memastikan peserta membaca informasi resmi sebelum mulai. Tidak ada eksploitasi atau decoding di tahap ini.
+
+Flag: `JCC{Contoh_Flag_Seperti_ini_0b1139dd7421}`
+
+## Crypto
+
+### crypto-101
+
+Deskripsi challenge mempertanyakan perbedaan encoding dan enkripsi, lalu meminta keduanya dicoba. Berkas lampiran berisi `flag.txt` dengan teks yang masih terlihat acak.
+
+Langkah yang saya lakukan:
+
+1. Mendekode teks dengan Base64. Hasilnya masih berupa teks acak karena ada lapisan sandi berikutnya.
+2. Memasukkan hasil Base64 ke Caesar Cipher dan menjalankan brute force untuk semua kemungkinan pergeseran.
+3. Memilih hasil yang formatnya diawali `JCC{` dan mengirimkannya ke halaman submit.
+
+Contoh kerangka dekode Base64 di terminal:
+
+```bash
+base64 -d flag.txt > decoded.txt
+```
+
+Flag: `JCC{W3lc0me_T0_Cryp706r4phy}`
+
+## Web
+
+### web-101
+
+Challenge web ini memberi sebuah teks dan tautan situs taman hiburan. Flag dipecah menjadi beberapa bagian yang tersebar di sumber halaman dan berkas pendukung.
+
+Langkah yang saya lakukan:
+
+1. Membuka view source halaman dengan `Ctrl+U` untuk mendapatkan bagian pertama.
+2. Membaca petunjuk di source yang menyebut `robots.txt`, lalu membuka `<target>/robots.txt` untuk mendapatkan bagian kedua.
+3. Memeriksa header respons dengan `curl -I <target>`. Di header ada bagian ketiga, yaitu potongan `h34ders_4nd_`.
+4. Dari header yang sama terlihat nama berkas PHP. Saat dibuka berkas itu mengembalikan `404 not found`.
+5. Membuka tab Application di devtools, lalu memeriksa Local Storage. Bagian terakhir flag tersimpan di sana.
+
+Flag: `JCC{1nsp3ct_th3_r0b0ts_w1th_h34ders_4nd_y0u_g3t_th3_fl4g}`
+
+## Forensics
+
+### forensics-101
+
+Lampiran challenge berupa arsip yang perlu diekstrak. Setelah diekstrak, di dalamnya ada berkas `logs.jsonl` berisi banyak baris log.
+
+Saya mencari semua baris yang memuat awalan flag dengan `grep`:
+
+```bash
+grep 'JCC{' logs.jsonl
+```
+
+Hasilnya banyak baris yang mirip flag, tetapi hanya satu yang formatnya lengkap dengan kurung kurawal pembuka dan penutup. Flag yang valid ada di bagian akhir keluaran.
+
+Flag: `JCC{sp0t_0n_r3g3x}`
+
+## Penutup
+
+Empat challenge ini terlihat sederhana, tetapi semuanya menguji kebiasaan dasar: membaca petunjuk resmi, melihat source halaman, memeriksa header HTTP, membuka devtools, dan menyaring log dengan benar. Bagian `robots.txt` dan Local Storage di web-101 paling menarik karena flag tidak muncul di halaman yang terlihat biasa.
+
+Untuk kompetisi berikutnya, saya ingin mencatat langkah enumerasi sejak awal supaya tidak ada bagian yang terlewat saat waktu lomba terbatas.

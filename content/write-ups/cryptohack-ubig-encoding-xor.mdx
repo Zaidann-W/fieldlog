@@ -1,0 +1,253 @@
+---
+title: "CryptoHack UBIG: Introduction, Encoding, dan XOR"
+description: "Catatan 13 challenge CryptoHack dari sesi UBIG: pengenalan flag, encoding ASCII hingga Base64, dan operasi XOR dengan Python."
+date: "2026-10-26"
+tags: ["cryptography", "cryptohack", "encoding", "xor", "python"]
+category: "tutorial"
+draft: false
+featured: false
+---
+
+Catatan ini merangkum 13 challenge CryptoHack yang saya kerjakan dalam sesi UBIG. Fokusnya tiga bagian awal: Introduction (3 challenge), General/Encoding (5 challenge), dan General/XOR (5 challenge). Semua skrip memakai Python 3.
+
+Tujuan catatan ini bukan sekadar menyimpan flag, tetapi mencatat alasan di balik setiap langkah agar konsepnya bisa dipakai ulang di challenge lain.
+
+## Introduction
+
+### Finding Flag
+
+Challenge pertama hanya meminta format flag yang sudah dijelaskan di deskripsi, yaitu `crypto{}`. Saya menyalin flag yang diberikan lalu mengirimkannya ke form submit.
+
+Flag: `crypto{y0ur_f1rst_fl4g}`
+
+### Great Snakes
+
+Challenge ini memberi berkas skrip Python bernama `great_snakes.py`. Skrip tersebut berisi kumpulan nilai ASCII yang diubah menjadi karakter lalu mencetak flag ke terminal.
+
+Saya menjalankan skrip dari folder tempat berkas disimpan:
+
+```bash
+python3 great_snakes.py
+```
+
+Skrip mencetak flag langsung ke layar.
+
+Flag: `crypto{z3n_0f_pyth0n}`
+
+### Network Attacks
+
+Challenge ini memperkenalkan komunikasi jaringan memakai library Python `pwntools`. Kita terhubung ke `socket.cryptohack.org` port `11112`, lalu mengirim objek JSON dengan key `buy` dan value `flag`.
+
+Pada skrip contoh `pwntools_example.py`, saya mengubah payload JSON menjadi:
+
+```json
+{"buy": "flag"}
+```
+
+Setelah skrip dijalankan, flag muncul di output. Ada tanda kutip dan kurung kurawal berlebih di keluaran, jadi saya rapikan sampai formatnya sesuai.
+
+Flag: `crypto{sh0pp1ng_f0r_fl4g5}`
+
+## General / Encoding
+
+### ASCII
+
+Challenge ini memberikan array berisi angka integer desimal. Setiap angka mewakili satu karakter ASCII, sehingga tugasnya adalah mengubah angka-angka itu menjadi teks.
+
+```python
+data = [99, 114, 121, 112, 116, 111]  # contoh potongan array dari challenge
+
+print("".join(chr(n) for n in data))
+```
+
+`chr()` mengubah nilai integer menjadi karakter, lalu `"".join()` menggabungkan semua karakter menjadi satu string. String akhirnya adalah flag.
+
+Flag: `crypto{ASCII_pr1nt4bl3}`
+
+### Hex
+
+Challenge ini memberi string dalam format hexadecimal (basis 16). Saya mengubahnya kembali menjadi bytes, lalu men-decode bytes tersebut menjadi teks.
+
+```python
+hex_string = "..."  # string hexadecimal dari challenge
+
+print(bytes.fromhex(hex_string).decode())
+```
+
+`bytes.fromhex()` membaca setiap pasangan digit hexadecimal menjadi raw bytes. Method `.decode()` mengubah bytes itu menjadi karakter ASCII yang bisa dibaca.
+
+Flag: `crypto{You_will_be_working_with_hex_strings_a_lot}`
+
+### Base64
+
+Pada challenge ini kita diberi string hexadecimal. Urutannya adalah mengubah hex menjadi bytes, lalu meng-encode bytes tersebut ke Base64.
+
+```python
+import base64
+
+hex_string = "..."  # string hexadecimal dari challenge
+raw = bytes.fromhex(hex_string)
+
+print(base64.b64encode(raw).decode())
+```
+
+`bytes.fromhex()` menghasilkan raw bytes. `base64.b64encode()` menyandikan bytes ke format Base64, lalu `.decode()` menampilkan hasilnya sebagai teks.
+
+Flag: `crypto/Base+64+Encoding+is+Web+Safe/`
+
+### Bytes and Big Integers
+
+Challenge ini membahas konversi antara pesan teks dan bilangan bulat besar. Bilangan seperti ini sering dipakai di sistem kriptografi seperti RSA.
+
+```python
+def int_to_text(number: int) -> str:
+    return bytes.fromhex(hex(number)[2:]).decode()
+
+print(int_to_text(number))
+```
+
+`hex()` mengubah integer besar menjadi string hexadecimal. Potongan `[2:]` membuang awalan `0x`, lalu `bytes.fromhex()` dan `.decode()` mengubahnya kembali menjadi teks.
+
+Flag: `crypto{3nc0d1n6_4ll_7h3_w4y_d0wn}`
+
+### Encoding Challenge
+
+Challenge terakhir di bagian Encoding menguji otomatisasi decoding lewat jaringan. Server interaktif di `socket.cryptohack.org` port `13377` mengirim 100 tingkat payload JSON dengan tipe encoding yang berubah-ubah, antara lain Base64, hex, ROT13, big integer, dan UTF-8.
+
+Saya membuat skrip yang terhubung ke server, membaca tipe encoding dari setiap payload, lalu memanggil fungsi decode yang sesuai. Bagian intinya berupa dispatcher:
+
+```python
+import base64
+import codecs
+
+
+def decode_payload(payload):
+    kind = payload["type"]
+    data = payload["encoded"]
+
+    if kind == "base64":
+        return base64.b64decode(data).decode()
+    if kind == "hex":
+        return bytes.fromhex(data).decode()
+    if kind == "rot13":
+        return codecs.decode(data, "rot_13")
+    if kind == "bigint":
+        return bytes.fromhex(hex(int(data))[2:]).decode()
+    if kind == "utf-8":
+        return "".join(chr(c) for c in data)
+    raise ValueError(kind)
+```
+
+Setelah hasil decode dikirim balik ke server, proses diulang sampai 100 tingkat selesai dan server mengirim flag. Dispatcher penting karena tipe encoding berubah setiap tingkat dan server punya batas waktu.
+
+Flag: `crypto{3nc0d3_d3c0d3_3nc0d3}`
+
+## General / XOR
+
+Operasi bitwise XOR (`^`) adalah fondasi banyak cipher simetris. Tiga sifat yang paling sering dipakai:
+
+- `A ^ A = 0`, sehingga sebuah nilai bisa saling meniadakan dengan dirinya sendiri.
+- `A ^ 0 = A`, artinya nol adalah identitas untuk XOR.
+- XOR bersifat komutatif dan asosiatif, jadi urutan operasi tidak mengubah hasil.
+
+### XOR Starter
+
+Kita diberi string `label` dan diminta melakukan XOR setiap karakter dengan integer `13`, lalu membungkus hasilnya dengan format flag CryptoHack.
+
+```python
+label = "label"
+
+result = "".join(chr(ord(c) ^ 13) for c in label)
+print(f"crypto{{{result}}}")
+```
+
+`ord()` mengubah karakter menjadi nilai ASCII, operator `^` melakukan XOR dengan `13`, lalu `chr()` mengubah hasilnya kembali menjadi karakter.
+
+Flag: `crypto{aloha}`
+
+### XOR Properties
+
+Challenge ini memberi beberapa nilai hexadecimal yang saling berhubungan, misalnya `KEY1`, `KEY2 ^ KEY1`, `KEY3 ^ KEY2`, dan ciphertext yang merupakan gabungan flag dengan beberapa kunci. Nilai hex tiap instance bisa berbeda, tetapi prinsipnya sama: XOR semua nilai yang diperlukan agar kuncinya saling meniadakan.
+
+```python
+def xor_bytes(*values: bytes) -> bytes:
+    out = bytearray(len(values[0]))
+    for index in range(len(out)):
+        for value in values:
+            out[index] ^= value[index]
+    return bytes(out)
+
+
+key1 = bytes.fromhex(KEY1)
+key2 = xor_bytes(bytes.fromhex(KEY2_XOR_KEY1), key1)
+key3 = xor_bytes(bytes.fromhex(KEY3_XOR_KEY2), key2)
+flag = xor_bytes(bytes.fromhex(FLAG_XOR_KEYS), key1, key2, key3)
+
+print(flag.decode())
+```
+
+Karena `A ^ A = 0`, setiap kunci yang muncul dua kali akan hilang. Yang tersisa hanya teks flag aslinya.
+
+Flag: `crypto{x0r_i5_ass0c1at1v3}`
+
+### Favourite byte
+
+Kita diberi ciphertext hexadecimal yang dienkripsi dengan XOR memakai kunci satu byte. Karena kuncinya hanya 1 byte, ruang pencariannya cuma 256 kemungkinan, dari `0` sampai `255`.
+
+```python
+ciphertext = bytes.fromhex("...")  # ciphertext dari challenge
+
+for key in range(256):
+    plaintext = bytes(byte ^ key for byte in ciphertext)
+    if b"crypto{" in plaintext:
+        print(f"key={key:#04x}", plaintext.decode())
+```
+
+Filter `b"crypto{"` memastikan hanya hasil dekripsi yang masuk akal yang dicetak.
+
+Flag: `crypto{0x10_15_my_f4v0ur173_by7e}`
+
+### You either know, XOR you don't
+
+Challenge ini memberi ciphertext dengan repeating-key XOR dan kunci yang belum diketahui. Karena format flag selalu diawali `crypto{`, kita bisa memakai known-plaintext attack.
+
+Tujuh byte pertama ciphertext di-XOR dengan `b"crypto{"`. Hasilnya adalah potongan kunci `myXORke`. Mengikuti pola berulangnya, kunci lengkapnya menjadi `myXORkey`.
+
+```python
+ciphertext = bytes.fromhex("...")  # ciphertext dari challenge
+full_key = b"myXORkey"
+
+flag = bytes(
+    byte ^ full_key[index % len(full_key)]
+    for index, byte in enumerate(ciphertext)
+)
+
+print(flag.decode())
+```
+
+Operasi `index % len(full_key)` membuat kunci berputar mengikuti panjang ciphertext.
+
+Flag: `crypto{1f_y0u_Kn0w_En0uGH_y0u_Kn0w_1t_4ll}`
+
+### Lemur XOR
+
+Challenge terakhir memberi dua gambar PNG, `flag.png` dan `lemur.png`, yang dienkripsi dengan kunci One-Time Pad yang sama. Saat kunci yang sama dipakai dua kali, ciphertext-nya bisa di-XOR satu sama lain untuk saling meniadakan kunci.
+
+```python
+from PIL import Image, ImageChops
+
+flag = Image.open("flag.png")
+lemur = Image.open("lemur.png")
+
+ImageChops.difference(flag, lemur).save("output.png")
+```
+
+Setelah `output.png` dibuka, teks flag terlihat di atas gambar lemur. Secara matematis, `C1 = P1 ^ K` dan `C2 = P2 ^ K`, sehingga `C1 ^ C2 = P1 ^ P2` dan kunci `K` hilang.
+
+Flag: `crypto{X0Rly_n0t!}`
+
+## Penutup
+
+Tiga bagian ini memberi dasar yang kuat untuk challenge kriptografi berikutnya. Bagian Encoding menegaskan bahwa encoding bukan enkripsi karena sifatnya bisa dibalik tanpa kunci. Bagian XOR menunjukkan bagaimana sifat aljabar sederhana bisa membongkar cipher kalau kuncinya lemah atau dipakai ulang.
+
+Yang paling saya ingat dari sesi ini: One-Time Pad hanya aman selama kuncinya benar-benar acak, sepanjang pesan, dan tidak pernah dipakai dua kali.
