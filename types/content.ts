@@ -45,6 +45,11 @@ export type JourneyEntry = {
   link?: string;
 };
 
+export type CertificateDocumentation = {
+  src: string;
+  caption: string;
+};
+
 export type Certificate = {
   id: string;
   title: string;
@@ -55,6 +60,7 @@ export type Certificate = {
   skills: string[];
   thumbnail?: string;
   thumbnailBack?: string;
+  documentation?: CertificateDocumentation[];
 };
 
 export type TocItem = {

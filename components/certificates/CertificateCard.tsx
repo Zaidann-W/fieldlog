@@ -20,6 +20,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             src: certificate.thumbnail,
             alt: `Sisi depan sertifikat ${certificate.title}`,
             label: "Sisi depan",
+            kind: "certificate" as const,
           },
         ]
       : []),
@@ -29,9 +30,17 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             src: certificate.thumbnailBack,
             alt: `Sisi belakang sertifikat ${certificate.title}`,
             label: "Sisi belakang",
+            kind: "certificate" as const,
           },
         ]
       : []),
+    ...(certificate.documentation ?? []).map((item, index) => ({
+      src: item.src,
+      alt: `Dokumentasi ${certificate.title}: ${item.caption}`,
+      label: `Dok ${index + 1}`,
+      caption: item.caption,
+      kind: "documentation" as const,
+    })),
   ];
 
   return (

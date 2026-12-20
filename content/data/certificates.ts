@@ -18,6 +18,13 @@ export const certificates: Certificate[] = parseCollection(
       credentialId: "483/PJBL/SMKN1/SBY/XI/2026",
       skills: ["project-based-learning", "web-development"],
       thumbnail: "/certificates/pjbl-smkn1-surabaya-2026.webp",
+      documentation: [
+        {
+          src: "/certificates/pjbl-smkn1-surabaya-2026-dok.webp",
+          caption:
+            "Penyerahan sertifikat Project-Based Learning di SMK Negeri 1 Surabaya.",
+        },
+      ],
     },
     {
       id: "lks-kota-surabaya-2026-juara-3",
@@ -27,6 +34,18 @@ export const certificates: Certificate[] = parseCollection(
       credentialId: "119.500.5.7.10/6667/101.6.25/2026",
       skills: ["ctf", "cyber-security", "problem-solving"],
       thumbnail: "/certificates/lks-kota-surabaya-2026.webp",
+      documentation: [
+        {
+          src: "/certificates/lks-kota-surabaya-2026-dok-1.webp",
+          caption:
+            "Dokumentasi Juara 3 LKS Cyber Security Kota Surabaya 2026.",
+        },
+        {
+          src: "/certificates/lks-kota-surabaya-2026-dok-2.webp",
+          caption:
+            "Penyerahan penghargaan Juara 2 dan 3 LKS Cyber Security Kota Surabaya 2026.",
+        },
+      ],
     },
     {
       id: "bootcamp-lks-ubig-2027",
@@ -43,6 +62,28 @@ export const certificates: Certificate[] = parseCollection(
       ],
       thumbnail: "/certificates/bootcamp-lks-ubig-2027.webp",
       thumbnailBack: "/certificates/bootcamp-lks-ubig-2027-nilai.webp",
+      documentation: [
+        {
+          src: "/certificates/bootcamp-lks-ubig-2027-dok-1.webp",
+          caption:
+            "Foto bersama peserta Bootcamp LKS UBIG 2027 di depan kantor UBIG.",
+        },
+        {
+          src: "/certificates/bootcamp-lks-ubig-2027-dok-2.webp",
+          caption:
+            "Suasana kebersamaan peserta Bootcamp LKS UBIG 2027.",
+        },
+        {
+          src: "/certificates/bootcamp-lks-ubig-2027-dok-3.webp",
+          caption:
+            "Foto bersama seluruh peserta dan pembimbing Bootcamp LKS UBIG 2027.",
+        },
+        {
+          src: "/certificates/bootcamp-lks-ubig-2027-dok-4.webp",
+          caption:
+            "Kegiatan belajar di kelas Bootcamp LKS UBIG 2027.",
+        },
+      ],
     },
     {
       id: "ionic-2026-peserta-cyber-security",
@@ -69,6 +110,13 @@ export const certificates: Certificate[] = parseCollection(
       credentialId: "400.14.11/1566/101.8.1.23/2026",
       skills: ["ctf", "cyber-security"],
       thumbnail: "/certificates/lks-sekolah-2026.webp",
+      documentation: [
+        {
+          src: "/certificates/lks-sekolah-2026-dok.webp",
+          caption:
+            "Penyerahan sertifikat dan trofi Juara 1 LKS Cyber Security Tingkat Sekolah 2026.",
+        },
+      ],
     },
     {
       id: "data-science-expo-2026",
@@ -78,6 +126,13 @@ export const certificates: Certificate[] = parseCollection(
       credentialId: "1512/DST/PL14/JM.02.00.03/IV/2026",
       skills: ["data-science", "seminar"],
       thumbnail: "/certificates/data-science-expo-2026.webp",
+      documentation: [
+        {
+          src: "/certificates/data-science-expo-2026-dok.webp",
+          caption:
+            "Dokumentasi Data Science Expo 2026 di Politeknik Elektronika Negeri Surabaya.",
+        },
+      ],
     },
   ],
 );

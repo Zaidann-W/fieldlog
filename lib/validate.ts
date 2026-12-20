@@ -124,6 +124,22 @@ export const journeyEntrySchema = z
     }
   });
 
+const imagePath = z
+  .string()
+  .regex(/^\/.+\.(webp|png|jpe?g)$/i, "path gambar tidak valid");
+
+const documentation = z
+  .array(
+    z
+      .object({
+        src: imagePath,
+        caption: z.string().min(3, "minimal 3 karakter").max(160, "maksimal 160 karakter"),
+      })
+      .strict(),
+  )
+  .min(1, "minimal 1 dokumentasi")
+  .max(8, "maksimal 8 dokumentasi");
+
 export const certificateSchema = z
   .object({
     id: slug,
@@ -139,14 +155,9 @@ export const certificateSchema = z
     credentialId: z.string().min(1).max(80).optional(),
     verifyUrl: httpsUrl.optional(),
     skills,
-    thumbnail: z
-      .string()
-      .regex(/^\/.+\.(webp|png|jpe?g)$/i, "path gambar tidak valid")
-      .optional(),
-    thumbnailBack: z
-      .string()
-      .regex(/^\/.+\.(webp|png|jpe?g)$/i, "path gambar tidak valid")
-      .optional(),
+    thumbnail: imagePath.optional(),
+    thumbnailBack: imagePath.optional(),
+    documentation: documentation.optional(),
   })
   .strict();
 

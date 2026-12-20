@@ -8,6 +8,8 @@ export type CertificateGalleryImage = {
   src: string;
   alt: string;
   label: string;
+  caption?: string;
+  kind?: "certificate" | "documentation";
 };
 
 type CertificateGalleryProps = {
@@ -44,7 +46,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
       <button
         type="button"
         onClick={open}
-        aria-label={`Perbesar gambar sertifikat ${title}${multiple ? " (2 sisi)" : ""}`}
+        aria-label={`Perbesar gambar sertifikat ${title}${multiple ? ` (${images.length} gambar)` : ""}`}
         className="group relative mb-5 block aspect-[1.414/1] w-full cursor-zoom-in overflow-hidden rounded-md border border-border bg-white text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <Image
@@ -56,7 +58,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
         />
         <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded border border-white/15 bg-[#0A0D0B]/85 px-2 py-1 font-mono text-[10px] leading-none tracking-[0.04em] text-white uppercase">
           <Expand className="h-3 w-3" aria-hidden="true" />
-          {multiple ? `${images.length} sisi` : "Perbesar"}
+          {multiple ? `${images.length} gambar` : "Perbesar"}
         </span>
       </button>
 
@@ -81,6 +83,11 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
               >
                 {title}
               </h2>
+              {active.caption ? (
+                <p className="mt-1 text-xs leading-[1.55] text-text-secondary">
+                  {active.caption}
+                </p>
+              ) : null}
             </div>
             <button
               type="button"
@@ -100,14 +107,16 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
               width={1400}
               height={990}
               sizes="(min-width: 1120px) 1032px, 94vw"
-              className="h-auto max-h-[68vh] w-auto max-w-full rounded-sm bg-white object-contain"
+              className={`h-auto max-h-[68vh] w-auto max-w-full rounded-sm object-contain ${
+                active.kind === "documentation" ? "bg-bg" : "bg-white"
+              }`}
             />
             {multiple ? (
               <>
                 <button
                   type="button"
                   onClick={() => step(-1)}
-                  aria-label="Sisi sebelumnya"
+                  aria-label="Gambar sebelumnya"
                   className="absolute top-1/2 left-3 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-surface/90 text-text transition-colors hover:border-accent-dim hover:text-accent min-[640px]:left-5"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -115,7 +124,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
                 <button
                   type="button"
                   onClick={() => step(1)}
-                  aria-label="Sisi berikutnya"
+                  aria-label="Gambar berikutnya"
                   className="absolute top-1/2 right-3 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-surface/90 text-text transition-colors hover:border-accent-dim hover:text-accent min-[640px]:right-5"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
@@ -128,7 +137,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3 min-[640px]:px-6">
               <div
                 role="group"
-                aria-label="Pilih sisi sertifikat"
+                aria-label="Pilih gambar"
                 className="flex flex-wrap gap-2"
               >
                 {images.map((image, index) => (
