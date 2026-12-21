@@ -128,6 +128,7 @@ export const site = {
       label: "LinkedIn",
       url: "https://www.linkedin.com/in/alif-zaidan-439453342/",
     },
+    { label: "Instagram", url: "https://www.instagram.com/aaliippp1/" },
   ] satisfies Social[],
   nav: [
     { label: "Home", href: "/" },

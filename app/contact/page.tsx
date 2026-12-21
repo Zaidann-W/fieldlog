@@ -18,7 +18,7 @@ export default function ContactPage() {
     <Container>
       <PageHeader
         title="Contact"
-        description="Terbuka untuk diskusi, mentorship, dan peluang belajar. Tidak ada email publik. Hubungi saya lewat GitHub atau LinkedIn."
+        description="Terbuka untuk diskusi, mentorship, dan peluang belajar. Tidak ada email publik. Hubungi saya lewat GitHub, LinkedIn, atau Instagram."
       />
 
       <div className="grid gap-12 py-10 min-[1024px]:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] min-[1024px]:gap-16 min-[1024px]:py-14">
@@ -31,7 +31,7 @@ export default function ContactPage() {
           </h2>
           <p className="mt-3 max-w-[52ch] text-[15px] leading-[1.7] text-text-secondary">
             Pilih kanal yang paling nyaman. Saya membaca semua pesan yang masuk
-            lewat GitHub atau LinkedIn.
+            lewat GitHub, LinkedIn, atau Instagram.
           </p>
           <div className="mt-7">
             <SocialLinks variant="contact" />
