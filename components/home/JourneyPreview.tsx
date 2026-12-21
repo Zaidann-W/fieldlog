@@ -25,12 +25,12 @@ export function JourneyPreview({ items, writeUpTitles }: JourneyPreviewProps) {
             Perjalanan yang tercatat
           </h2>
           <p className="mt-4 max-w-[36ch] text-[15px] leading-[1.7] text-text-secondary">
-            Kronologi kegiatan belajar, kompetisi, proyek, dan seminar. Hanya
-            yang benar-benar dikerjakan. Detail teknisnya ada di write-up.
+            Kronologi kegiatan belajar, kompetisi, proyek, dan seminar. Detail
+            teknisnya ada di write-up.
           </p>
           <Link
             href="/journey"
-            className="group mt-6 inline-flex items-center gap-2 font-mono text-[12.5px] leading-[1.4] whitespace-nowrap text-accent transition-colors duration-150 hover:text-accent-hover"
+            className="group mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-[12.5px] leading-[1.4] whitespace-nowrap text-accent transition-colors duration-150 hover:text-accent-hover min-[640px]:min-h-0"
           >
             lihat journey lengkap
             <ArrowRight
@@ -71,7 +71,7 @@ export function JourneyPreview({ items, writeUpTitles }: JourneyPreviewProps) {
                           <Link
                             key={slug}
                             href={`/write-ups/${slug}`}
-                            className="inline-flex items-center gap-1.5 font-mono text-xs leading-[1.6] text-text-muted transition-colors duration-150 hover:text-accent"
+                            className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs leading-[1.6] text-text-muted transition-colors duration-150 hover:text-accent min-[640px]:min-h-0"
                           >
                             <ArrowRight
                               className="h-3.5 w-3.5"

@@ -32,7 +32,7 @@ export function FilterPills({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => onSelect(option.value)}
-                className={`inline-flex h-8 items-center rounded-full border px-3.5 font-mono text-xs leading-none transition-colors duration-150 ${
+                className={`inline-flex h-11 items-center rounded-full border px-3.5 font-mono text-xs leading-none transition-colors duration-150 min-[640px]:h-8 ${
                   isActive
                     ? "border-accent-dim bg-accent-soft text-accent"
                     : "border-border text-text-secondary hover:border-border-strong hover:text-text"

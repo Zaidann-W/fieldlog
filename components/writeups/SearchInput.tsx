@@ -26,14 +26,14 @@ export function SearchInput({ value, onChange, onClear }: SearchInputProps) {
         placeholder="Cari judul, ringkasan, atau tag..."
         autoComplete="off"
         spellCheck={false}
-        className="h-11 w-full rounded-md border border-border bg-surface pr-10 pl-10 text-base leading-none text-text transition-colors duration-150 placeholder:text-text-muted hover:border-border-strong focus:border-accent-dim focus:outline-none min-[640px]:text-sm [&::-webkit-search-cancel-button]:appearance-none"
+        className="h-11 w-full rounded-md border border-border bg-surface pr-12 pl-10 text-base leading-none text-text transition-colors duration-150 placeholder:text-text-muted hover:border-border-strong focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none min-[640px]:text-sm [&::-webkit-search-cancel-button]:appearance-none"
       />
       {value ? (
         <button
           type="button"
           onClick={onClear}
           aria-label="Hapus pencarian"
-          className="absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-text-muted transition-colors duration-150 hover:bg-accent-soft hover:text-accent"
+          className="absolute top-1/2 right-0 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md text-text-muted transition-colors duration-150 hover:bg-accent-soft hover:text-accent"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

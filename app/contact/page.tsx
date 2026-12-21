@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/contact/ContactForm";
 import { SocialLinks } from "@/components/navigation/SocialLinks";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -15,18 +14,28 @@ const infoHeading =
   "font-mono text-[11px] leading-[1.5] font-medium tracking-[0.08em] text-text-muted uppercase";
 
 export default function ContactPage() {
-  const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() ?? "";
-
   return (
     <Container>
       <PageHeader
         title="Contact"
-        description="Terbuka untuk diskusi, mentorship, dan peluang belajar. Tidak ada email publik. Gunakan form atau tautan sosial."
+        description="Terbuka untuk diskusi, mentorship, dan peluang belajar. Tidak ada email publik. Hubungi saya lewat GitHub atau LinkedIn."
       />
 
       <div className="grid gap-12 py-10 min-[1024px]:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] min-[1024px]:gap-16 min-[1024px]:py-14">
-        <section aria-label="Form kontak" className="max-w-[560px]">
-          <ContactForm endpoint={endpoint} />
+        <section aria-label="Kanal kontak" className="max-w-[560px]">
+          <p className="font-mono text-[10.5px] leading-[1.5] font-medium tracking-[0.08em] text-accent uppercase">
+            {"// kanal"}
+          </p>
+          <h2 className="mt-3 text-xl leading-[1.3] font-medium tracking-[-0.015em] text-text">
+            Hubungi lewat media sosial
+          </h2>
+          <p className="mt-3 max-w-[52ch] text-[15px] leading-[1.7] text-text-secondary">
+            Pilih kanal yang paling nyaman. Saya membaca semua pesan yang masuk
+            lewat GitHub atau LinkedIn.
+          </p>
+          <div className="mt-7">
+            <SocialLinks variant="contact" />
+          </div>
         </section>
 
         <aside
@@ -36,7 +45,7 @@ export default function ContactPage() {
           <div>
             <h2 className={infoHeading}>Waktu respons</h2>
             <p className="mt-2 text-[15px] leading-[1.7] text-text-secondary">
-              Biasanya 1–3 hari. Untuk hal mendesak, gunakan kanal sosial yang
+              Biasanya 1-3 hari. Untuk hal mendesak, gunakan kanal sosial yang
               tersedia.
             </p>
           </div>
@@ -46,13 +55,6 @@ export default function ContactPage() {
             <p className="mt-2 text-[15px] leading-[1.7] text-text-secondary">
               Data yang kamu kirim hanya dipakai untuk membalas pesan ini.
             </p>
-          </div>
-
-          <div>
-            <h2 className={infoHeading}>Sosial</h2>
-            <div className="mt-3">
-              <SocialLinks variant="contact" />
-            </div>
           </div>
         </aside>
       </div>

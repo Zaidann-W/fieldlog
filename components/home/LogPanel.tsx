@@ -22,7 +22,7 @@ export function LogPanel({ name, role, entries, date, time }: LogPanelProps) {
 
       <div className="px-[18px] pt-[22px] pb-[7px] font-mono text-[13px] leading-[1.65]">
         <p className="text-accent">
-          <span className="text-accent-dim">$ </span>whoami
+          <span className="text-accent/80">$ </span>whoami
         </p>
         <div className="grid gap-[3px] py-2 pb-4">
           <strong className="font-sans text-[15px] leading-[1.5] font-medium tracking-[-0.01em] text-text">
@@ -34,7 +34,7 @@ export function LogPanel({ name, role, entries, date, time }: LogPanelProps) {
         </div>
 
         <p className="text-accent">
-          <span className="text-accent-dim">$ </span>tail -n 2 journal.log
+          <span className="text-accent/80">$ </span>tail -n 2 journal.log
         </p>
         <div className="grid gap-1.5 pt-1.5 pb-3.5">
           {entries.length > 0 ? (

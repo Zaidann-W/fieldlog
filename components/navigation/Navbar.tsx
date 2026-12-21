@@ -32,7 +32,7 @@ export function Navbar() {
           <Link
             href="/"
             aria-label="Beranda"
-            className="inline-flex items-baseline font-mono text-sm leading-none font-medium tracking-[-0.01em]"
+            className="inline-flex min-h-11 items-baseline font-mono text-sm leading-none font-medium tracking-[-0.01em]"
           >
             <span className="text-accent">~</span>
             <span className="text-text-muted">/</span>
@@ -83,7 +83,7 @@ export function Navbar() {
             aria-controls="mobile-nav"
             aria-label={open ? "Tutup menu" : "Buka menu"}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-[34px] items-center rounded-md border border-border-strong px-3 font-mono text-xs leading-none text-text transition-colors duration-150 hover:border-accent-dim hover:text-accent min-[900px]:hidden"
+            className="inline-flex h-11 items-center rounded-md border border-border-strong px-3 font-mono text-xs leading-none text-text transition-colors duration-150 hover:border-accent-dim hover:text-accent min-[900px]:hidden"
           >
             {open ? "tutup" : "menu"}
           </button>

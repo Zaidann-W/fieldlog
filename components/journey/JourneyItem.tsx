@@ -72,7 +72,7 @@ export function JourneyItem({ item, writeUpTitles = {} }: JourneyItemProps) {
             <Link
               key={slug}
               href={`/write-ups/${slug}`}
-              className="group inline-flex items-center gap-1.5 text-text-muted transition-colors duration-150 hover:text-accent"
+              className="group inline-flex min-h-11 items-center gap-1.5 text-text-muted transition-colors duration-150 hover:text-accent min-[640px]:min-h-0"
             >
               <ArrowRight
                 className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
@@ -86,7 +86,7 @@ export function JourneyItem({ item, writeUpTitles = {} }: JourneyItemProps) {
               href={item.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-text-muted transition-colors duration-150 hover:text-accent"
+              className="group inline-flex min-h-11 items-center gap-1.5 text-text-muted transition-colors duration-150 hover:text-accent min-[640px]:min-h-0"
             >
               Buka sumber
               <ArrowUpRight

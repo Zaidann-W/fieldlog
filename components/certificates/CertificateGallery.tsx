@@ -47,7 +47,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
         type="button"
         onClick={open}
         aria-label={`Perbesar gambar sertifikat ${title}${multiple ? ` (${images.length} gambar)` : ""}`}
-        className="group relative mb-5 block aspect-[1.414/1] w-full cursor-zoom-in overflow-hidden rounded-md border border-border bg-white text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="group relative mb-5 block aspect-[1.414/1] w-full cursor-pointer overflow-hidden rounded-md border border-border bg-white text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <Image
           src={active.src}
@@ -93,7 +93,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
               type="button"
               onClick={close}
               aria-label="Tutup pratinjau"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-border text-text-secondary transition-colors hover:border-border-strong hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-border text-text-secondary transition-colors hover:border-border-strong hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -117,7 +117,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
                   type="button"
                   onClick={() => step(-1)}
                   aria-label="Gambar sebelumnya"
-                  className="absolute top-1/2 left-3 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-surface/90 text-text transition-colors hover:border-accent-dim hover:text-accent min-[640px]:left-5"
+                  className="absolute top-1/2 left-3 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-border bg-surface/90 text-text transition-colors hover:border-accent-dim hover:text-accent min-[640px]:left-5"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -125,7 +125,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
                   type="button"
                   onClick={() => step(1)}
                   aria-label="Gambar berikutnya"
-                  className="absolute top-1/2 right-3 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-surface/90 text-text transition-colors hover:border-accent-dim hover:text-accent min-[640px]:right-5"
+                  className="absolute top-1/2 right-3 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-border bg-surface/90 text-text transition-colors hover:border-accent-dim hover:text-accent min-[640px]:right-5"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -146,7 +146,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
                     type="button"
                     aria-pressed={index === activeIndex}
                     onClick={() => setActiveIndex(index)}
-                    className={`inline-flex h-8 items-center rounded-full border px-3.5 font-mono text-xs leading-none transition-colors duration-150 ${
+                    className={`inline-flex h-11 items-center rounded-full border px-3.5 font-mono text-xs leading-none transition-colors duration-150 min-[640px]:h-8 ${
                       index === activeIndex
                         ? "border-accent-dim bg-accent-soft text-accent"
                         : "border-border text-text-secondary hover:border-border-strong hover:text-text"

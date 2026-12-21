@@ -7,7 +7,7 @@ import { footerNav, site } from "@/lib/site";
 const columnTitle =
   "mb-3.5 font-mono text-[11px] leading-[1.5] font-medium tracking-[0.08em] text-text-muted uppercase";
 const columnLink =
-  "mb-2 block text-sm text-text-secondary transition-colors duration-150 hover:text-accent";
+  "flex min-h-11 items-center text-sm text-text-secondary transition-colors duration-150 hover:text-accent min-[900px]:mb-2 min-[900px]:block min-[900px]:min-h-0";
 
 export function SiteFooter() {
   return (
@@ -18,7 +18,7 @@ export function SiteFooter() {
             <Link
               href="/"
               aria-label="Beranda"
-              className="inline-flex items-baseline font-mono text-[13px] leading-none font-medium"
+              className="inline-flex min-h-11 items-baseline font-mono text-[13px] leading-none font-medium"
             >
               <span className="text-accent">~</span>
               <span className="text-text-muted">/</span>

@@ -157,7 +157,7 @@ export function WriteUpExplorer({ items }: WriteUpExplorerProps) {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 font-mono text-xs leading-none text-text-secondary transition-colors duration-150 hover:border-border-strong hover:text-accent"
+              className="inline-flex h-11 items-center gap-1.5 rounded-md border border-border px-2.5 font-mono text-xs leading-none text-text-secondary transition-colors duration-150 hover:border-border-strong hover:text-accent min-[640px]:h-8"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
               Reset

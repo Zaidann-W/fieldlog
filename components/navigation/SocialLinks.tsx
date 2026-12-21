@@ -8,17 +8,17 @@ type SocialLinksProps = {
 export function SocialLinks({ variant = "footer" }: SocialLinksProps) {
   if (variant === "contact") {
     return (
-      <ul className="grid gap-3">
+      <ul className="border-t border-border">
         {site.socials.map((social) => (
           <li key={social.label}>
             <a
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-text-secondary transition-colors duration-150 hover:text-accent"
+              className="flex min-h-14 items-center justify-between gap-3 border-b border-border text-[15px] font-medium text-text transition-colors duration-150 hover:text-accent"
             >
-              {social.label}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span>{social.label}</span>
+              <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
             </a>
           </li>
         ))}
@@ -34,7 +34,7 @@ export function SocialLinks({ variant = "footer" }: SocialLinksProps) {
             href={social.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-2 block text-sm text-text-secondary transition-colors duration-150 hover:text-accent"
+            className="flex min-h-11 items-center text-sm text-text-secondary transition-colors duration-150 hover:text-accent min-[900px]:mb-2 min-[900px]:block min-[900px]:min-h-0"
           >
             {social.label} ↗
           </a>

@@ -37,7 +37,7 @@ export function TerminalBlock({
           {lines.map((line, index) => (
             <span key={index} className="block">
               {line.prompt ? (
-                <span className="text-accent-dim">{line.prompt} </span>
+                <span className="text-accent/80">{line.prompt} </span>
               ) : null}
               <span className={toneClass[line.tone ?? "default"]}>
                 {line.text}
