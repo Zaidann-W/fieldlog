@@ -1,0 +1,149 @@
+---
+title: "Simulasi LKS UBIG 20 November 2026: Warm-Up, Forensic, Pwn, hingga Reverse Engineering"
+description: "Catatan simulasi LKS ketiga di Bootcamp UBIG: 19 challenge lintas kategori, termasuk log forensik, RSA, buffer overflow, dan bytecode Python."
+date: "2026-11-20"
+tags: ["ctf", "ubig", "forensic", "binary-exploitation", "reverse-engineering"]
+category: "ctf"
+draft: false
+featured: false
+---
+
+Simulasi LKS ketiga di Bootcamp UBIG adalah sesi terpadat: 19 challenge dari lima kategori. Warm-Up berisi empat soal, Digital Forensic empat soal, Binary Exploitation empat soal, Reverse Engineering empat soal, dan Cryptography tiga soal. Catatan ini merangkum pola penyelesaian tiap challenge.
+
+## Warm-Up
+
+### Simple Aja
+
+Diberikan foto dan berkas `flag.enc`. `exiftool` pada foto mengeluarkan pesan aneh yang setelah didekode menjadi key. Key disimpan ke sebuah berkas, lalu `flag.enc` dibuka dengan OpenSSL.
+
+Flag: `UbigCTF{w3h_m4nt4p_m4s}`
+
+### me aku gweh
+
+Berkas berekstensi `.txt` sebenarnya bukan teks. Setelah dicoba sebagai PDF dan gagal, berkas diubah ekstensi menjadi `.jpg`, lalu gambar menampilkan flag.
+
+Flag: `UbigCTF{s3lamat_berjU4ng_sUks3s}`
+
+### Nasi Goreng Cak Suep
+
+Diberikan dua berkas: satu berisi hex, satu lagi berisi key. Hex di-XOR dengan key di CyberChef, lalu output diubah ke UTF-8 untuk membaca flag.
+
+Flag: `UbigCTF{4duh_l4p3r_n4590r_3n4kn1h}`
+
+### Rsa Kecil
+
+Nilai RSA dengan eksponen kecil dihitung memakai RSA decoder di dcode.fr.
+
+Flag: `UbigCTF{k3c1l_k3cil_c4b3_r4w1t}`
+
+## Digital Forensic
+
+### Midnight Dreamer
+
+Berkas `access.log` dari sebuah web server. Dari deskripsi, serangan terjadi sekitar pukul 03:00 pagi. Saya menyaring log berdasarkan IP yang menyerang dan menemukan Base64 di bagian akhir stream:
+
+```bash
+cat access.log | grep '192.168.1.137'
+```
+
+Base64 itu didekode di CyberChef dan menghasilkan flag.
+
+Flag: `UbigCTF{dr3aming_ab0ut_U}`
+
+### Swing
+
+Diberikan `access.log` dan `error.log`. Pada `error.log` langsung terlihat sebuah Base64. Setelah didekode, hasilnya adalah flag.
+
+Flag: `UbigCTF{Im_g0nnA_5w1ng_fr0m_th3_ch4nd3lIeR}`
+
+### Slow down please mr. Charles!
+
+Lampiran berisi email surat tilang elektronik palsu. Saya menjalankan `cat` pada berkas dan menemukan Base64, lalu mendekodenya di CyberChef.
+
+Flag: `UbigCTF{p3lan_pel4n_sl0w_dowN_pl34se}`
+
+### Catch Catch Catch!
+
+Berkas bukti email phishing berisi banyak flag palsu dan beberapa Base64. Base64 pertama ternyata bukan jawabannya. Setelah menelusuri bagian bawah berkas, ada Base64 lain yang mencurigakan. Hasil dekodenya adalah flag asli.
+
+Flag: `UbigCTF{c4tch_m3_1f_y0u_c4n}`
+
+## Binary Exploitation
+
+Empat challenge di kategori ini tidak selalu benar-benar exploit. Tiga di antaranya menyimpan hex dan key yang harus diekstrak dari berkas, sedangkan satu memakai gdb.
+
+### lokalan aja
+
+Berkas memuat hex dan key XOR `l0c4l_t4rg3t_k3y`. Hex di-XOR dengan key di CyberChef, lalu diubah ke UTF-8.
+
+Flag: `UbigCTF{900d_m0rn1ng_f3lls}`
+
+### Heap Heap Hore
+
+Hex diambil dari `vuln.c`, sedangkan key ada di berkas `vuln`. Saya memakai recipe From Hex, XOR dengan key, lalu UTF-8 di CyberChef.
+
+Flag: `UbigCTF{h34p_h34p_h0r3_4mpun_j40g}`
+
+### Pie Kabare
+
+Pola yang sama: hex di `vuln.c`, key XOR di berkas `vuln`. Setelah didekode dan diubah ke UTF-8, flag muncul.
+
+Flag: `UbigCTF{s3l4m4t_b3rju4n9_suks3s}`
+
+### Awakmu ndek kono pie kabare
+
+Berkas `vuln.c` tidak memuat hex, jadi binary-nya dijalankan. Program meminta alamat fungsi `win`. Saya membuka binary di gdb, mencari alamat `win`, lalu memasukkannya ke program.
+
+Flag: `UbigCTF{4p1k_4p1k_w43_t0h_k4mu}`
+
+## Reverse Engineering
+
+### H0me
+
+Cukup menjalankan `cat` pada berkas. Flag muncul langsung, sesuai petunjuk bahwa kunci tersimpan di antara angka.
+
+Flag: `UbigCTF{w3lcome_home}`
+
+### I Wanna Eat!
+
+Berkas berisi flag yang terpecah menjadi beberapa potongan. Setelah `cat`, potongan itu disusun ulang sesuai urutan.
+
+Flag: `UbigCTF{1_w4nnA_3At}`
+
+### Darkie
+
+Diberikan sebuah halaman HTML. Halaman meminta koordinat untuk memunculkan flag. Saya memakai script yang tersedia di repositori lksp Jawa Timur, menjalankannya di console browser, dan flag muncul.
+
+Flag: `UbigCTF{D4rk_pAr4d1s3}`
+
+### Autumn Vault
+
+Berkas berekstensi `.october` diproses oleh bytecode Python `.pyc`. Saya membuka bytecode tersebut, menyalin logika Python-nya, lalu memodifikasi script agar mencetak isi `flag.txt` alih-alih hanya membuka brankas.
+
+Flag: `UbigCTF{w3_felL_1n_l0v3_iN_0ctOb3R}`
+
+## Cryptography
+
+### john_pork
+
+Berkas berisi sertifikat RSA. Saya menyalin seluruh teks sertifikat sampai bagian end certificate ke RSA cipher calculator, lalu mengekstrak nilai p dan q.
+
+Nilai yang didapat: `p = 179836903` dan `q = 205041517`.
+
+Flag: `UbigCTF{179836903,205041517}`
+
+### Small N
+
+Nilai modulus N pada berkas terlalu kecil sehingga bisa difaktorkan. Setelah mendapat dua faktor (36 dan 37 digit), keduanya dimasukkan ke RSA cipher calculator sebagai factor 1 dan factor 2.
+
+Flag: `UbigCTF{y4ud4h_m4u_g1m4man4}`
+
+### Kompleks RSA
+
+Nilai N pada challenge ini memiliki lebih dari dua faktor. Saya memfaktorkannya dengan integer factorization calculator, mendapat empat faktor, lalu memakai script Python untuk mendekripsi pesan dengan faktor-faktor tersebut.
+
+Flag: `UbigCTF{g3m4s_r0m4ntis_t4k_M4suk_l091k4}`
+
+## Pelajaran
+
+Sesi ini menunjukkan bahwa banyak challenge Binary Exploitation di simulasi masih berupa lapisan encoding dan XOR, jadi membaca isi berkas dan strings terlebih dahulu lebih cepat daripada langsung menyerang stack. Untuk RSA, ukuran N dan jumlah faktor menentukan alat yang dipakai: decoder biasa, faktorisasi, atau script multi-prime.

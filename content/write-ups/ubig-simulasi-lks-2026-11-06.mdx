@@ -1,0 +1,75 @@
+---
+title: "Simulasi LKS UBIG 6 November 2026: Forensic dan Kriptografi"
+description: "Catatan simulasi LKS pertama di Bootcamp UBIG: tujuh challenge digital forensic dan kriptografi, dari exiftool, steghide, Wireshark, sampai Beaufort cipher."
+date: "2026-11-06"
+tags: ["ctf", "ubig", "forensic", "cryptography", "steganography"]
+category: "ctf"
+draft: false
+featured: false
+---
+
+Simulasi LKS pertama di Bootcamp UBIG berisi kategori Digital Forensic dan Cryptography. Semua challenge memakai format flag `UbigCTF{...}`. Catatan ini merangkum langkah penting dari tujuh challenge yang saya kerjakan.
+
+## Digital Forensic
+
+### Terang Terangan
+
+Berkas yang diberikan adalah sebuah foto. Saya menjalankan `exiftool` pada foto dan menemukan nilai janggal di bagian author. Nilai itu berupa Base64 bertingkat: setelah didekode dua kali di CyberChef, hasilnya adalah sebuah password.
+
+Password tersebut dipakai untuk mengekstrak berkas tersembunyi dengan steghide:
+
+```bash
+steghide extract -sf foto.jpg
+cat hasil_ekstrak.txt
+```
+
+Flag: `UbigCTF{y4h_k3t4hu4n_d3h}`
+
+### Jejak Digital
+
+Berkas berupa packet capture `.pcap` yang dibuka di Wireshark. Saya mengikuti stream salah satu protokol TCP, lalu menemukan teks yang masih teracak. Teks itu didekode dengan ROT13 di CyberChef dan menghasilkan flag.
+
+Flag: `UbigCTF{y4h_k4t4hu4n_d3h}`
+
+### Jam Rawan
+
+Deskripsi challenge menyebut "Beautiful fort" dan petanyaan judul lagu. Clue itu mengarah ke Beaufort cipher, varian Vigenere cipher. Saya membuka cryptii, memilih varian Beaufort, lalu memasukkan ciphertext dari berkas. Key-nya diambil dari judul lagu yang liriknya ada di deskripsi, yaitu "You Let Her Go Again", tanpa spasi.
+
+Hasil Beaufort masih dienkripsi ROT13, jadi saya lanjutkan dengan ROT13 di CyberChef.
+
+Flag: `UbigCTF{y0u_l3t_h3r_90_4g41n}`
+
+### MR_BIN
+
+Berkas hanya berisi deretan angka biner. Saya memasukkan berkas ke CyberChef, menyalin hasilnya, lalu menambahkan recipe From Binary. Output-nya berupa data gambar. Setelah dirender sebagai image, flag terlihat di dalam foto.
+
+Flag: `UbigCTF{4nb4_7uk4ng_Ch1n4}`
+
+### Kebakaran
+
+Berkas berisi teks panjang yang diakhiri tanda `=`, ciri khas Base64. Dua lapis penyandian harus dibuka. Langkahnya:
+
+1. Masukkan berkas ke CyberChef, salin output-nya ke input.
+2. Tambahkan recipe Base64. Hasilnya adalah sebuah gambar.
+3. Gambar tersebut memuat angka yang merujuk ke bilangan biner.
+4. Masukkan angka itu ke CyberChef dan tambahkan From Binary.
+
+Flag: `UbigCTF{Ny4w1t_l0h_r3k}`
+
+## Cryptography
+
+### When Late Night Hit
+
+Lampiran berupa berkas audio yang berisi kode Morse. Saya mengubah audio menjadi teks lewat situs penerjemah Morse. Hasilnya berupa potongan lirik lagu. Setelah mencari lirik tersebut, lagunya adalah "Best Friend" dari Rex Orange County. Format flag meminta nama pembuat lagu dan judul lagu.
+
+Flag: `UbigCTF{rex_orange_county_best_friend}`
+
+### Ngeri Gak sii
+
+Deskripsi challenge memuat kalimat "hey you loook so affine", petunjuk untuk memakai Affine cipher. Ciphertext didekode di dcode.fr. Satu hal yang perlu diperhatikan: penutup hasil dekode sempat berupa `]`, bukan `}`. Saya menggantinya menjadi `}` agar format flag valid.
+
+Flag: `UbigCTF{S3lm4t_K4mu_j4g0}`
+
+## Pelajaran
+
+Tujuh challenge ini semuanya mengandalkan alat siap pakai: `exiftool`, steghide, Wireshark, dan CyberChef. Yang membedakan penyelesaian cepat adalah membaca petunjuk di deskripsi, teliti pada format flag, dan memeriksa lapisan encoding satu per satu.

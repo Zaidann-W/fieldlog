@@ -48,6 +48,14 @@ export const journey: JourneyEntry[] = parseCollection(
         "reverse-engineering",
         "binary-exploitation",
       ],
+      relatedWriteUps: [
+        "ubig-simulasi-lks-2026-11-06",
+        "ubig-simulasi-lks-2026-11-13",
+        "ubig-simulasi-lks-2026-11-20",
+        "ubig-simulasi-lks-2026-11-23",
+        "ubig-simulasi-lks-2026-11-24",
+        "ubig-simulasi-lks-2026-11-26",
+      ],
     },
     {
       id: "ionic-2026-cyber-security",

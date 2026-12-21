@@ -1,0 +1,84 @@
+---
+title: "Simulasi LKS UBIG 23 November 2026: Vigenere, RSA, dan Buffer Overflow"
+description: "Catatan simulasi LKS keempat di Bootcamp UBIG: sembilan challenge berisi warm-up, kriptografi, forensik, dan binary exploitation."
+date: "2026-11-23"
+tags: ["ctf", "ubig", "cryptography", "forensic", "binary-exploitation"]
+category: "ctf"
+draft: false
+featured: false
+---
+
+Simulasi LKS keempat di Bootcamp UBIG berisi sembilan challenge: tiga Warm-Up, dua Cryptography, dua Digital Forensic, dan dua Binary Exploitation. Beberapa challenge di sesi ini memakai nama yang sama dengan sesi sebelumnya dengan tambahan "FIXED".
+
+## Warm-Up
+
+### Hunting
+
+Berkas berupa lalu lintas jaringan. Saya menjalankan `cat` pada berkas lalu mencari bagian yang menonjol di antara puluhan transmisi file. Flag tertulis langsung di dalam berkas.
+
+Flag: `UbigCTF{d1d_u_f1nD_m3?}`
+
+### baby shark twotwo
+
+Nilai RSA dari berkas dihitung memakai RSA decoder di dcode.fr. Dari nilai yang ada, faktor modulus berhasil didapat dan pesannya didekripsi.
+
+Flag: `UbigCTF{b4bY_5harK_tw0_twO}`
+
+### vigenever say goodbye
+
+Diberikan sebuah gambar dan berkas teks. `exiftool` pada gambar menemukan komentar berisi Base64. Setelah didekode, hasilnya adalah key `theonethatgetaway`. Berkas teks yang tampak acak didekripsi dengan Vigenere cipher memakai key tersebut. Hasilnya adalah potongan flag yang kemudian digabung dengan format `UbigCTF{}`.
+
+Flag: `UbigCTF{wh3n_y0u_pr0mis3s_y0u_w0uld_st4y}`
+
+## Cryptography
+
+### mind ur Ps & Qs
+
+Nilai RSA pada berkas bisa difaktorkan dengan cepat karena modulusnya kecil. Saya memakai RSA cipher calculator di dcode.fr untuk mendapatkan plaintext.
+
+Flag: `UbigCTF{f0kus_crypt0}`
+
+### spombob
+
+Diberikan foto dan `flag.enc`. `exiftool` pada foto menghasilkan teks panjang. Setelah diproses di CyberChef, teks itu adalah sebuah private key. Private key disimpan ke berkas lalu dipakai dengan OpenSSL untuk membuka `flag.enc`.
+
+Flag: `UbigCTF{wh0s_4_go0dboY}`
+
+## Digital Forensic
+
+### pembohong, kau pembohong
+
+Berkas berupa arsip zip. Setelah diekstrak, isinya sebuah berkas dengan metadata waktu yang dimanipulasi. Saya menjalankan `cat` dan menemukan Base64 di dalamnya. Hasil dekode Base64 adalah flag.
+
+Flag: `UbigCTF{7he_t1m3_i5_l1e_t0_y0u}`
+
+### Telemetry
+
+Berkas disk image dikompresi dengan gzip. Langkahnya:
+
+```bash
+gunzip image.gz
+strings image | grep -i 'UbigCTF'
+```
+
+`strings` menghasilkan banyak flag palsu, tetapi ada satu Base64 mencurigakan di bagian bawah. Setelah didekode, flag asli muncul.
+
+Flag: `UbigCTF{AMSSRBLHGSHARK}`
+
+## Binary Exploitation
+
+### Heap Heap Hore FIXED
+
+Binary-nya adalah sebuah game sederhana dengan dua nama di stack, `pico` dan `bico`. Saya menjalankan binary, memilih menu untuk mengubah nama, lalu mengisi input dengan huruf berulang dalam jumlah besar. Overflow menimpa kedua nama di stack. Setelah memilih menu save dan menu untuk menampilkan flag, flag muncul.
+
+Flag: `UbigCTF{j4nj1_t3r4kh1r_1k1_m4s}`
+
+### lokalan aja FIXED
+
+`strings` pada binary menemukan key XOR. Dengan Cutter, saya melihat dua nilai hex di dalam binary. Hex pertama adalah key-nya sendiri, sedangkan hex kedua adalah flag terenkripsi. Hex kedua di-XOR dengan key di CyberChef, lalu diubah ke UTF-8.
+
+Flag: `UbigCTF{0j0k_r4m3_43_m4s}`
+
+## Pelajaran
+
+Perbedaan antara versi challenge awal dan "FIXED" terletak pada apa yang benar-benar diuji. Untuk pwn, membaca `strings` dan memeriksa stack lebih dulu tetap menghemat waktu. Untuk kriptografi klasik, metadata gambar sering menyimpan key, jadi `exiftool` selalu layak dicoba sebelum menebak cipher.

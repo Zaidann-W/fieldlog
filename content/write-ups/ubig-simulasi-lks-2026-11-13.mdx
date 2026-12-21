@@ -1,0 +1,138 @@
+---
+title: "Simulasi LKS UBIG 13 November 2026: Log, Memory, dan Web Exploit"
+description: "Catatan simulasi LKS kedua di Bootcamp UBIG: analisis log, memory forensics dengan Volatility, enam web exploit, dan satu challenge bonus Enigma."
+date: "2026-11-13"
+tags: ["ctf", "ubig", "forensic", "web-security", "memory-forensics"]
+category: "ctf"
+draft: false
+featured: false
+---
+
+Simulasi LKS kedua di Bootcamp UBIG mencakup Digital Forensic, Web Exploit, dan satu challenge Bonus. Total ada 13 challenge. Materi forensik kali ini sudah masuk ke analisis log server dan memory dump, sedangkan web exploit mencakup SQL injection, business logic, dan manipulasi domain email.
+
+## Digital Forensic
+
+### astaga reg
+
+Diberikan dua berkas log. Tugasnya mencari IP yang melakukan brute force ke akun admin bernama Regi dan menghitung jumlah request-nya. Saya menyaring log dengan `grep`:
+
+```bash
+grep 'regi' error.log
+grep -c '103.145.22.89' error.log
+```
+
+IP yang ditemukan adalah `103.145.22.89` dengan 142 request.
+
+Flag: `UbigCTF{103.145.22.89_142}`
+
+### satu satu woi
+
+Kasusnya website milik Fahri melambat karena ada yang spam request. Saya memeriksa `error.log` dan menemukan IP `188.166.212.44` dengan 22 request, tetapi jumlah itu bukan jawabannya. Di `access.log` ada IP lain, `216.144.250.100`, yang muncul 220 kali.
+
+```bash
+strings access.log | grep -c '216.144.250.100'
+```
+
+Flag: `UbigCTF{216.144.250.100_220}`
+
+### hihu
+
+Sebuah IP awalnya terlihat melakukan scanning, lalu berubah menjadi pengunjung biasa. Setelah menelusuri dua berkas `access.log`, ada satu baris yang berbeda dari yang lain dan memuat Base64:
+
+```bash
+echo 'VWJpZ0NURntqNG5nQW5fazN0aXBVX1loNH0=' | base64 -d
+```
+
+Flag: `UbigCTF{j4ngAn_k3tipU_Yh4}`
+
+### Ghost in the Three
+
+Diberikan memory dump Windows `evidence01.raw`. Ada proses `svchost.exe` palsu yang menyamar. Saya memakai Volatility 3:
+
+```bash
+vol3 -f evidence01.raw windows.pstree
+```
+
+Hampir semua `svchost.exe` berada di `C:\windows\system32`, tetapi satu berada di folder `Downloads` dengan PID 6392.
+
+Flag: `UbigCTF{6392}`
+
+### Patient Zero
+
+Masih dari memory dump yang sama. Saya mencari PPID dan waktu mulai proses palsu tersebut dari pohon proses. PPID-nya 3928 dan waktu mulainya 16:55 UTC.
+
+Flag: `UbigCTF{3928_16:55}`
+
+### Silent Beacon
+
+Proses palsu membuka koneksi jaringan. Saya memindai socket di memory dump:
+
+```bash
+vol3 -f evidence01.raw windows.netscan
+```
+
+Koneksinya berstatus `ESTABLISHED` dengan waktu yang cocok dengan Patient Zero. Tujuan koneksinya adalah `192.168.1.6` port `4444`.
+
+Flag: `UbigCTF{192.168.1.6_4444}`
+
+## Web Exploit
+
+### When yh kebeli Charizard
+
+Challenge ini sederhana. Setelah login memakai kredensial yang disediakan, flag langsung muncul di halaman akun pada bagian bukti pembelian kartu.
+
+Flag: `UbigCTF{m4nt4p_m4s_j490}`
+
+### Budi Remed
+
+Aplikasi rapor akademik memiliki form login. Akun biasa (`wiener`) tidak bisa mengubah nilai. Saya mencoba SQL injection untuk masuk sebagai admin:
+
+```text
+administrator'--
+```
+
+Setelah berhasil masuk halaman admin, nilai Budi diubah menjadi 80 agar melewati KKM.
+
+Flag: `UbigCTF{n94nt0k_cuy_k4k4k4}`
+
+### Satu Charizard Kurang Ta
+
+Kita diberi saldo 100 dolar dan diminta membeli kartu paling mahal. Caranya dengan menambahkan item kedua yang lebih murah, lalu mengubah parameter `quantity` item kedua menjadi negatif lewat Burp Suite. Harga total pesanan berkurang sehingga kartu mahal tetap bisa dibeli.
+
+Flag: `UbigCTF{n45902_3n4k_l4p3r}`
+
+### Nyuntik Nyuntik Loh ya
+
+Toko kartu memiliki produk yang belum dijual. Di halaman kategori gift, parameter pencarian bisa dimanipulasi dengan SQL injection:
+
+```text
+'+OR+1=1--
+```
+
+Setelah halaman dimuat ulang, kartu yang belum dijual muncul beserta flag.
+
+Flag: `UbigCTF{1n1_n1h_gu4_suk4}`
+
+### Udah mas cukup
+
+Aplikasi menyediakan registrasi akun dengan domain email tertentu. Akun dengan domain `@exploit-lab.net` bisa terdaftar, tetapi belum mendapat akses admin panel. Saya mengubah domain email menjadi `@gembeng.com`, lalu login ulang. Sebagai admin, saya menghapus user `carlos` dan mendapatkan flag.
+
+Flag: `UbigCTF{t14p_m4l4m_ku_94k_t1dur}`
+
+### Mas sudah mas apmun mas hengker
+
+Toko kartu memberi dua kupon: `NEWCUST5` dan `SIGNUP30`. Masalahnya, kedua kupon bisa dipakai bergantian berulang kali di cart. Dengan menyelang-seling `NEWCUST5` dan `SIGNUP30`, total diskon melebihi harga produk sehingga kartu bisa dibeli tanpa membayar.
+
+Flag: `UbigCTF{s14p_d3h_m4s_j4g0}`
+
+## Bonus
+
+### Puncak Omegaverse
+
+Berkas berisi teks hex. Setelah didekode di CyberChef, hasilnya adalah flag yang masih teracak. Petunjuk "All things are Nothing to Me" merujuk pada Max Stirner. Saya memakai Enigma machine di dcode.fr dengan nama Max Stirner sebagai key, lalu memeriksa opsi tanpa punctuation.
+
+Flag: `UbigCTF{h4l0_1ch_b1n_s3b4st14n}`
+
+## Pelajaran
+
+Dari sesi ini, tiga kebiasaan penting mulai terasa: selalu cek semua berkas log sebelum menyimpulkan, cocokkan waktu antar artefak pada memory forensics, dan uji logika bisnis seperti quantity negatif serta kupon berulang karena celahnya sering ada di aturan aplikasi, bukan di payload rumit.

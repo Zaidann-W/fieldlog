@@ -1,0 +1,102 @@
+---
+title: "Simulasi LKS UBIG 26 November 2026: Buffer Overflow dan Delapan Lab XSS"
+description: "Catatan simulasi LKS terakhir di Bootcamp UBIG: dua challenge buffer overflow dan delapan lab XSS, dari reflected sampai DOM-based."
+date: "2026-11-26"
+tags: ["ctf", "ubig", "xss", "binary-exploitation", "web-security"]
+category: "ctf"
+draft: false
+featured: false
+---
+
+Sesi terakhir simulasi LKS di Bootcamp UBIG berfokus pada Binary Exploitation dan Web Exploitation. Ada dua challenge buffer overflow dan delapan lab XSS yang masing-masing memakai konteks berbeda.
+
+## Binary Exploitation
+
+### Flowflow
+
+Binary meminta input. Sesuai nama challenge, input yang sangat panjang menyebabkan buffer overflow dan program mencetak flag sendiri. Sebelum dijalankan, berkas diberi izin eksekusi:
+
+```bash
+chmod +x pwnflow
+./pwnflow
+```
+
+Flag: `UbigCTF{Duu_y0u_r3d1i1ii_tUlu5}`
+
+### bufbuf
+
+Polanya sama: binary menerima input, lalu input panjang menimpa buffer dan memunculkan flag. Tidak ada payload khusus, hanya spam karakter sampai overflow terjadi.
+
+Flag: `UbigCTF{bUff3r_BuFfeR_bUuFf3rr}`
+
+## Web Exploitation: XSS Lab
+
+### XSS Lab 1
+
+Search bar memantulkan input tanpa sanitasi. Payload klasik berhasil:
+
+```html
+<script>alert(1)</script>
+```
+
+Flag: `UbigCTF{r3fl3ct3d_xss_b4s1c_h7ml_c0nt3xt}`
+
+### XSS Lab 2
+
+Kolom komentar pada blog menyimpan input dan menampilkannya kembali ke pengunjung lain. Payload `alert` yang sama dimasukkan ke komentar dan tersimpan di database.
+
+Flag: `UbigCTF{st0r3d_xss_1n_c0mm3nts_d4t4b4s3}`
+
+### XSS Lab 3
+
+Payload `<script>` biasa tidak berhasil karena input masuk ke dalam atribut HTML. Saya memeriksa source dan memakai payload yang keluar dari konteks tersebut:
+
+```html
+"><svg onload=alert(1)>
+```
+
+Flag: `UbigCTF{d0m_xss_d0cum3nt_wr1t3_tr4ck3r}`
+
+### XSS Lab 4
+
+Search bar membutuhkan event handler karena tag script diblokir. Payload gambar gagal dimuat memicu `onerror`:
+
+```html
+<img src=1 onerror=alert(1)>
+```
+
+Flag: `UbigCTF{d0m_xss_1nn3r_h7ml_s34rch}`
+
+### XSS Lab 5
+
+Halaman kontak punya tombol kembali yang mengikuti parameter URL. Setelah membuka lab, saya memeriksa cookie dan menemukan flag di sana.
+
+Flag: `UbigCTF{d0m_xss_jqu3ry_4nch0r_hr3f}`
+
+### XSS Lab 6
+
+Arsip artikel memakai library lama untuk navigasi fragmen `#`. Sama seperti lab sebelumnya, pemeriksaan cookie langsung menemukan flag.
+
+Flag: `UbigCTF{d0m_xss_jqu3ry_s3l3ct0r_h4shch4ng3}`
+
+### XSS Lab 7
+
+Tag HTML diblokir dan input masuk ke atribut `value` pada elemen `<input>`. Saya keluar dari atribut dengan tanda kutip ganda, lalu menambahkan event handler:
+
+```html
+"onmouseover="alert(1)
+```
+
+Saat kursor diarahkan ke kolom pencarian, alert berjalan.
+
+Flag: `UbigCTF{r3fl3ct3d_4ttr1but3_qu0t3_br34k}`
+
+### XSS Lab 8
+
+Kolom komentar mengizinkan tautan situs pribadi. Setelah membuka lab, saya memeriksa cookie dan menemukan flag.
+
+Flag: `UbigCTF{st0r3d_xss_hr3f_j4v4scr1pt_sch3m3}`
+
+## Pelajaran
+
+Delapan lab XSS ini menunjukkan bahwa payload yang sama tidak selalu berhasil. Yang menentukan adalah konteks tempat input masuk: HTML body, atribut, JavaScript, atau URL. Untuk challenge tipe ini, inspect element dan tab Application di devtools sama pentingnya dengan payload itu sendiri.

@@ -1,0 +1,43 @@
+---
+title: "Simulasi LKS UBIG 24 November 2026: Tiga Challenge Kriptografi Klasik"
+description: "Catatan simulasi LKS kelima di Bootcamp UBIG: Base64 bertingkat, Caesar cipher, dan substitusi alfabet pada tiga challenge kriptografi."
+date: "2026-11-24"
+tags: ["ctf", "ubig", "cryptography", "caesar-cipher"]
+category: "ctf"
+draft: false
+featured: false
+---
+
+Simulasi LKS kelima di Bootcamp UBIG hanya berisi tiga challenge Cryptography. Semuanya memakai cipher klasik, tetapi masing-masing menuntut ketelitian berbeda pada format dan konteks.
+
+## lapis legit
+
+Berkas teks berisi Base64. Saya mendekodenya dua kali di CyberChef. Hasil kedua masih berupa teks acak, jadi saya lanjutkan dengan Caesar cipher dan mencoba semua pergeseran sampai muncul teks yang masuk akal.
+
+Urutannya: Base64, Base64, lalu Caesar.
+
+Flag: `UbigCTF{wh3n_y4h_wh3n_y4h}`
+
+## aku berputar putar
+
+Berkas teks berisi flag yang sudah dienkripsi Caesar. Saya membuka Caesar cipher dan memeriksa hasil untuk setiap pergeseran. Jawaban yang valid adalah pergeseran yang menghasilkan kata-kata bermakna dan diawali format flag yang benar.
+
+Flag: `UbigCTF{pus1n9_cuy_mut3r_mut3r}`
+
+## Belajar Mengeja
+
+Diberikan dua berkas: `peserta_flag.enc` dan `peserta_guide.txt`. Berkas pertama berisi flag yang masih teracak. Berkas kedua berisi teks panjang dalam bahasa Inggris yang disandikan dengan substitusi alfabet.
+
+Langkah yang saya lakukan:
+
+1. Membuka `peserta_guide.txt` di dcode.fr dan memakai fitur deteksi cipher.
+2. Dua kandidat teratas adalah Affine cipher dan monoalphabetic substitution.
+3. Memilih monoalphabetic substitution karena hasilnya lebih konsisten.
+4. Mencocokkan pemetaan huruf dari teks yang sudah terbaca ke `peserta_flag.enc`.
+5. Mengganti awalan hasil menjadi `UbigCTF{}`.
+
+Flag: `UbigCTF{apa_loh_apa_njir_apaseh}`
+
+## Pelajaran
+
+Tiga challenge ini menegaskan hal yang sama: cipher klasik jarang sulit secara matematis, tetapi mudah salah karena format flag. Selalu cek kurung kurawal, awalan, dan huruf yang tertukar sebelum submit.
