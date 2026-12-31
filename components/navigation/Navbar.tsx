@@ -22,9 +22,6 @@ export function Navbar() {
     requestAnimationFrame(() => menuButtonRef.current?.focus());
   }, []);
 
-  const primaryNav = site.nav.filter((item) => item.href !== "/contact");
-  const contact = site.nav.find((item) => item.href === "/contact");
-
   return (
     <>
       <header className="sticky top-0 z-50 h-[60px] border-b border-border bg-bg/86 backdrop-blur-[10px]">
@@ -43,7 +40,7 @@ export function Navbar() {
             aria-label="Navigasi utama"
             className="hidden items-center gap-1 rounded-full border border-border bg-surface/70 p-1 min-[900px]:flex"
           >
-            {primaryNav.map((item) => {
+            {site.nav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
                 <Link
@@ -60,15 +57,6 @@ export function Navbar() {
                 </Link>
               );
             })}
-            {contact ? (
-              <Link
-                href={contact.href}
-                aria-current={pathname === contact.href ? "page" : undefined}
-                className="inline-flex h-[34px] items-center rounded-md border border-border-strong px-3.5 text-[13.5px] leading-none text-text transition-colors duration-150 hover:border-accent-dim hover:bg-accent-soft hover:text-accent"
-              >
-                {contact.label}
-              </Link>
-            ) : null}
           </nav>
 
           <button
