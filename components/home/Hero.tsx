@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { LogPanel } from "@/components/home/LogPanel";
 import { ButtonLink } from "@/components/ui/Button";
@@ -65,10 +66,56 @@ export function Hero({
 
       <div className="grid items-center gap-10 py-12 min-[900px]:grid-cols-[minmax(0,1.32fr)_minmax(0,0.88fr)] min-[900px]:gap-12 min-[900px]:py-[72px] min-[1080px]:gap-[72px]">
         <div className="home-hero-main">
-          <h1 className="text-[clamp(2.5rem,5.6vw,4.6rem)] leading-[1.02] font-semibold tracking-[-0.038em] text-text uppercase">
+          <p className="font-mono text-[11px] leading-[1.5] tracking-[0.08em] text-text-muted uppercase min-[640px]:text-xs">
+            {role} / field log
+          </p>
+          <h1 className="mt-4 text-[clamp(2.6rem,5.8vw,4.9rem)] leading-[0.96] font-semibold tracking-[-0.042em] text-text uppercase">
             {name}
           </h1>
-          <p className="mt-6 max-w-[21ch] text-[clamp(1.3rem,2.2vw,1.75rem)] leading-[1.28] font-medium tracking-[-0.018em] text-text">
+
+          <div className="mt-7 grid grid-cols-[minmax(0,1fr)_minmax(0,0.46fr)] gap-3 min-[640px]:gap-4">
+            <figure className="relative overflow-hidden rounded-[10px] border border-border bg-surface-2">
+              <Image
+                src="/avatar.webp"
+                alt="Foto Alif Zaidan Azmi"
+                width={960}
+                height={1200}
+                priority
+                sizes="(min-width: 1080px) 34vw, (min-width: 900px) 42vw, 72vw"
+                className="aspect-[4/4.9] w-full object-cover object-[center_18%] grayscale contrast-[1.08] brightness-[0.72]"
+              />
+              <figcaption className="flex items-center justify-between gap-3 border-t border-border px-3 py-2 font-mono text-[10px] leading-[1.4] tracking-[0.08em] text-text-muted uppercase">
+                <span>portrait / 01</span>
+                <span className="text-accent">jakarta</span>
+              </figcaption>
+            </figure>
+
+            <div className="grid gap-3">
+              <figure className="relative overflow-hidden rounded-[10px] border border-border bg-surface-2">
+                <Image
+                  src="/certificates/lks-kota-surabaya-2026-dok-1.webp"
+                  alt="Dokumentasi kegiatan LKS Kota Surabaya 2026"
+                  width={720}
+                  height={960}
+                  sizes="(min-width: 1080px) 16vw, (min-width: 900px) 20vw, 28vw"
+                  className="aspect-[3/4] w-full object-cover grayscale contrast-[1.04] brightness-[0.68]"
+                />
+                <figcaption className="border-t border-border px-3 py-2 font-mono text-[10px] leading-[1.4] tracking-[0.08em] text-text-muted uppercase">
+                  field / 02
+                </figcaption>
+              </figure>
+              <div className="hidden rounded-[10px] border border-border bg-surface px-3 py-3 min-[640px]:block">
+                <p className="font-mono text-[10px] leading-[1.5] tracking-[0.08em] text-text-muted uppercase">
+                  catatan
+                </p>
+                <p className="mt-2 text-[13px] leading-[1.65] text-text-secondary">
+                  Belajar, lomba, dan write-up. Tercatat apa adanya.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-7 max-w-[21ch] text-[clamp(1.3rem,2.2vw,1.75rem)] leading-[1.2] font-medium tracking-[-0.02em] text-text">
             {statement}
           </p>
           <p className="mt-5 max-w-[52ch] text-base leading-[1.7] text-text-secondary">
