@@ -82,10 +82,10 @@ export default function HomePage() {
       </Container>
 
       <ContactCTA
-        note="// kontak"
+        note="// form kontak"
         title="Ada lab, CTF, atau koreksi untuk catatan ini?"
-        description="Terbuka untuk diskusi, mentorship, dan rekomendasi pelajaran berikutnya."
-        label="Lihat kontak"
+        description="Kirim pesan lewat form. Terbuka untuk diskusi, mentorship, dan rekomendasi pelajaran berikutnya."
+        label="Kirim pesan"
       />
     </>
   );
