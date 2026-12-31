@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
@@ -17,7 +18,7 @@ export function JourneyPreview({ items, writeUpTitles }: JourneyPreviewProps) {
       className="border-t border-border py-16 min-[900px]:py-[88px]"
     >
       <div className="grid gap-9 min-[900px]:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] min-[900px]:gap-11 min-[1080px]:gap-[72px]">
-        <div>
+        <div data-reveal>
           <h2
             id="journey-preview-heading"
             className="max-w-[13ch] text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.028em] text-text"
@@ -49,9 +50,11 @@ export function JourneyPreview({ items, writeUpTitles }: JourneyPreviewProps) {
             />
           ) : (
             <ul className="border-t border-border">
-              {items.map((item) => (
+              {items.map((item, index) => (
                 <li
                   key={item.id}
+                  data-reveal
+                  style={{ "--reveal-i": index } as CSSProperties}
                   className="grid gap-1.5 border-b border-border py-[22px] min-[640px]:grid-cols-[92px_minmax(0,1fr)] min-[640px]:gap-5"
                 >
                   <span className="font-mono text-xs leading-[1.8] text-text-muted">

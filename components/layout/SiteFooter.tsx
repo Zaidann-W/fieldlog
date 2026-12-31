@@ -43,7 +43,7 @@ export function SiteFooter() {
           <div>
             <h2 className={columnTitle}>Kontak</h2>
             <Link href="/contact" className={columnLink}>
-              Form kontak
+              Hubungi saya
             </Link>
             <SocialLinks variant="footer" />
           </div>

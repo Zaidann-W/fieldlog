@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { JourneyItem } from "@/components/journey/JourneyItem";
 import type { JourneyEntry } from "@/types/content";
 
@@ -31,6 +32,7 @@ export function JourneyTimeline({
         >
           <h2
             id={`tahun-${year}`}
+            data-reveal
             className="mb-6 flex items-baseline gap-3 text-[clamp(1.5rem,2.4vw,1.875rem)] leading-none font-semibold tracking-[-0.025em] text-text"
           >
             {year}
@@ -40,8 +42,13 @@ export function JourneyTimeline({
           </h2>
 
           <ol className="ml-[3px] border-l border-border pl-5 min-[900px]:pl-7">
-            {entries.map((item) => (
-              <li key={item.id} className="relative pb-9 last:pb-0">
+            {entries.map((item, index) => (
+              <li
+                key={item.id}
+                data-reveal
+                style={{ "--reveal-i": index } as CSSProperties}
+                className="relative pb-9 last:pb-0"
+              >
                 <span
                   aria-hidden="true"
                   className={`absolute top-[7px] left-[-24px] h-[7px] w-[7px] rounded-full ring-4 ring-bg min-[900px]:left-[-32px] ${

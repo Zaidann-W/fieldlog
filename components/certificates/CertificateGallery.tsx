@@ -69,11 +69,11 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
           if (event.target === dialogRef.current) close();
         }}
         onClose={() => setActiveIndex(0)}
-        className="m-auto w-[min(94vw,1080px)] max-w-none rounded-lg border border-border bg-surface p-0 text-text shadow-2xl backdrop:bg-black/85"
+        className="cert-gallery m-auto w-[min(94vw,1080px)] max-w-none rounded-lg border border-border bg-surface p-0 text-text shadow-2xl backdrop:bg-black/85"
       >
         <div className="flex max-h-[92vh] flex-col">
           <div className="flex items-start justify-between gap-4 border-b border-border px-4 py-3.5 min-[640px]:px-6">
-            <div className="min-w-0">
+            <div key={active.src} className="gallery-meta min-w-0">
               <p className="font-mono text-[10.5px] leading-none tracking-[0.08em] text-accent uppercase">
                 {active.label}
               </p>
@@ -107,7 +107,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
               width={1400}
               height={990}
               sizes="(min-width: 1120px) 1032px, 94vw"
-              className={`h-auto max-h-[68vh] w-auto max-w-full rounded-sm object-contain ${
+              className={`gallery-image h-auto max-h-[68vh] w-auto max-w-full rounded-sm object-contain ${
                 active.kind === "documentation" ? "bg-bg" : "bg-white"
               }`}
             />

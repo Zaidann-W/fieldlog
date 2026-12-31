@@ -18,7 +18,10 @@ export function ContactCTA({
   note = "// kontak",
 }: ContactCTAProps) {
   return (
-    <section className="mt-16 bg-accent text-on-accent min-[900px]:mt-20">
+    <section
+      data-reveal
+      className="mt-16 bg-accent text-on-accent min-[900px]:mt-20"
+    >
       <Container className="py-16 min-[900px]:py-20">
         <div className="grid items-end gap-8 min-[900px]:grid-cols-[minmax(0,1fr)_auto]">
           <div>
@@ -35,10 +38,13 @@ export function ContactCTA({
           <ButtonLink
             href={href}
             variant="ink"
-            className="justify-self-start min-[900px]:mb-1 min-[900px]:justify-self-end"
+            className="group justify-self-start min-[900px]:mb-1 min-[900px]:justify-self-end"
           >
             {label}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-[3px]"
+              aria-hidden="true"
+            />
           </ButtonLink>
         </div>
       </Container>

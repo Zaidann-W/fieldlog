@@ -20,6 +20,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div
+      data-reveal
       className={`mb-7 flex flex-col items-start gap-4 min-[900px]:mb-10 min-[900px]:flex-row min-[900px]:items-end min-[900px]:justify-between min-[900px]:gap-8 ${className}`}
     >
       <div>

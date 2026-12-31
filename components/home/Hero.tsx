@@ -79,9 +79,13 @@ export function Hero({
                   : "/write-ups"
               }
               variant="accent"
+              className="group"
             >
               {latestWriteUp ? "Baca write-up terbaru" : "Lihat write-ups"}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-[3px]"
+                aria-hidden="true"
+              />
             </ButtonLink>
             <ButtonLink href="/about" variant="text" className="group">
               Tentang saya

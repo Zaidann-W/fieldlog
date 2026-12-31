@@ -93,7 +93,10 @@ export default async function CertificatesPage({
           </section>
         ) : null}
 
-        <div className="py-10 min-[900px]:py-14">
+        <div
+          key={activeIssuer}
+          className="results-enter py-10 min-[900px]:py-14"
+        >
           {allItems.length === 0 ? (
             <EmptyState
               icon={Award}

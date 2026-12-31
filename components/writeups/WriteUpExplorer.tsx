@@ -166,27 +166,29 @@ export function WriteUpExplorer({ items }: WriteUpExplorerProps) {
         </div>
       </div>
 
-      {filtered.length === 0 ? (
-        <EmptyState
-          icon={SearchX}
-          title="Tidak ada hasil"
-          description="Tidak ada artikel untuk filter ini. Coba kata kunci lain atau hapus filter tag."
-          action={
-            <Button type="button" variant="outline" onClick={reset}>
-              Reset filter
-            </Button>
-          }
-        />
-      ) : (
-        <div className="grid grid-cols-1 gap-4 min-[640px]:grid-cols-2 min-[1080px]:grid-cols-3">
-          {featured ? (
-            <WriteUpCard item={featured} featured headingLevel="h2" />
-          ) : null}
-          {rest.map((item) => (
-            <WriteUpCard key={item.slug} item={item} headingLevel="h2" />
-          ))}
-        </div>
-      )}
+      <div key={`${query}|${activeTag}`} className="results-enter">
+        {filtered.length === 0 ? (
+          <EmptyState
+            icon={SearchX}
+            title="Tidak ada hasil"
+            description="Tidak ada artikel untuk filter ini. Coba kata kunci lain atau hapus filter tag."
+            action={
+              <Button type="button" variant="outline" onClick={reset}>
+                Reset filter
+              </Button>
+            }
+          />
+        ) : (
+          <div className="grid grid-cols-1 gap-4 min-[640px]:grid-cols-2 min-[1080px]:grid-cols-3">
+            {featured ? (
+              <WriteUpCard item={featured} featured headingLevel="h2" />
+            ) : null}
+            {rest.map((item) => (
+              <WriteUpCard key={item.slug} item={item} headingLevel="h2" />
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { CertificateGallery } from "@/components/certificates/CertificateGallery";
 import { Tag } from "@/components/ui/Tag";
@@ -6,9 +7,13 @@ import type { Certificate } from "@/types/content";
 
 type CertificateCardProps = {
   certificate: Certificate;
+  revealIndex?: number;
 };
 
-export function CertificateCard({ certificate }: CertificateCardProps) {
+export function CertificateCard({
+  certificate,
+  revealIndex = 0,
+}: CertificateCardProps) {
   const verifyUrl =
     certificate.verifyUrl && !isPlaceholderVerifyUrl(certificate.verifyUrl)
       ? certificate.verifyUrl
@@ -44,7 +49,11 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
   ];
 
   return (
-    <article className="flex h-full flex-col rounded-lg border border-border bg-surface p-5 transition-colors duration-200 hover:border-accent-dim min-[640px]:p-6">
+    <article
+      data-reveal
+      style={{ "--reveal-i": revealIndex } as CSSProperties}
+      className="flex h-full flex-col rounded-lg border border-border bg-surface p-5 transition-colors duration-200 hover:border-accent-dim min-[640px]:p-6"
+    >
       {galleryImages.length > 0 ? (
         <CertificateGallery title={certificate.title} images={galleryImages} />
       ) : null}

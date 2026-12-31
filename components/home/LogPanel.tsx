@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Avatar } from "@/components/ui/Avatar";
 import type { JourneyEntry } from "@/types/content";
 
@@ -21,10 +22,16 @@ export function LogPanel({ name, role, entries, date, time }: LogPanelProps) {
       </div>
 
       <div className="px-[18px] pt-[22px] pb-[7px] font-mono text-[13px] leading-[1.65]">
-        <p className="text-accent">
+        <p
+          className="log-line text-accent"
+          style={{ "--log-i": 0 } as CSSProperties}
+        >
           <span className="text-accent/80">$ </span>whoami
         </p>
-        <div className="grid gap-[3px] py-2 pb-4">
+        <div
+          className="log-line grid gap-[3px] py-2 pb-4"
+          style={{ "--log-i": 1 } as CSSProperties}
+        >
           <strong className="font-sans text-[15px] leading-[1.5] font-medium tracking-[-0.01em] text-text">
             {name}
           </strong>
@@ -33,15 +40,19 @@ export function LogPanel({ name, role, entries, date, time }: LogPanelProps) {
           </span>
         </div>
 
-        <p className="text-accent">
+        <p
+          className="log-line text-accent"
+          style={{ "--log-i": 2 } as CSSProperties}
+        >
           <span className="text-accent/80">$ </span>tail -n 2 journal.log
         </p>
         <div className="grid gap-1.5 pt-1.5 pb-3.5">
           {entries.length > 0 ? (
-            entries.map((entry) => (
+            entries.map((entry, index) => (
               <div
                 key={entry.id}
-                className="grid grid-cols-[58px_minmax(0,1fr)_auto] items-baseline gap-2.5 text-xs"
+                className="log-line grid grid-cols-[58px_minmax(0,1fr)_auto] items-baseline gap-2.5 text-xs"
+                style={{ "--log-i": 3 + index } as CSSProperties}
               >
                 <span className="text-text-muted">{entry.startDate}</span>
                 <span className="truncate text-text-secondary">
@@ -59,11 +70,26 @@ export function LogPanel({ name, role, entries, date, time }: LogPanelProps) {
               </div>
             ))
           ) : (
-            <span className="text-xs text-text-muted">
+            <span
+              className="log-line text-xs text-text-muted"
+              style={{ "--log-i": 3 } as CSSProperties}
+            >
               belum ada catatan
             </span>
           )}
         </div>
+        <p
+          className="log-line pt-1 text-accent"
+          style={
+            {
+              "--log-i": 3 + Math.max(entries.length, 1),
+            } as CSSProperties
+          }
+          aria-hidden="true"
+        >
+          <span className="text-accent/80">$ </span>
+          <span className="log-cursor" />
+        </p>
       </div>
 
       <div className="flex items-center gap-3.5 border-t border-border bg-surface-2 px-[18px] py-3.5">

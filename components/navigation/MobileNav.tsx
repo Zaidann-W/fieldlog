@@ -69,7 +69,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Menu navigasi"
-      className="fixed inset-x-0 top-[60px] bottom-0 z-40 flex flex-col overflow-y-auto bg-bg px-[22px] pt-8 pb-10 min-[640px]:px-8 min-[900px]:hidden"
+      className="mobile-nav-enter fixed inset-x-0 top-[60px] bottom-0 z-40 flex flex-col overflow-y-auto bg-bg px-[22px] pt-8 pb-10 min-[640px]:px-8 min-[900px]:hidden"
     >
       <nav aria-label="Navigasi mobile">
         <ul>

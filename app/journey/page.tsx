@@ -132,7 +132,10 @@ export default async function JourneyPage({
           />
         </section>
 
-        <div className="py-10 min-[900px]:py-14">
+        <div
+          key={`${activeType}:${activeStatus}`}
+          className="results-enter py-10 min-[900px]:py-14"
+        >
           {allItems.length === 0 ? (
             <EmptyState
               icon={Compass}

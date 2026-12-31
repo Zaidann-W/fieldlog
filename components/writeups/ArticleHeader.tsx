@@ -8,7 +8,7 @@ type ArticleHeaderProps = {
 
 export function ArticleHeader({ meta }: ArticleHeaderProps) {
   return (
-    <header>
+    <header className="page-enter">
       <h1 className="max-w-[24ch] text-[clamp(2.125rem,4.6vw,3.375rem)] leading-[1.06] font-semibold tracking-[-0.032em] text-text">
         {meta.title}
       </h1>

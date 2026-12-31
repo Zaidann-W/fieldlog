@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { FocusArea } from "@/lib/site";
@@ -25,10 +26,12 @@ export function FocusAreas({ areas }: FocusAreasProps) {
       />
 
       <ul className="border-t border-border">
-        {areas.map((area) => (
+        {areas.map((area, index) => (
           <li
             key={area.title}
-            className="grid gap-1.5 border-b border-border py-5 transition-colors duration-150 hover:bg-[linear-gradient(90deg,var(--color-accent-soft),transparent_60%)] min-[640px]:grid-cols-[112px_240px_minmax(0,1fr)] min-[640px]:items-baseline min-[640px]:gap-6 min-[640px]:py-6"
+            data-reveal
+            style={{ "--reveal-i": index } as CSSProperties}
+            className="row-accent grid gap-1.5 border-b border-border py-5 transition-colors duration-150 hover:bg-[linear-gradient(90deg,var(--color-accent-soft),transparent_60%)] min-[640px]:grid-cols-[112px_240px_minmax(0,1fr)] min-[640px]:items-baseline min-[640px]:gap-6 min-[640px]:py-6"
           >
             <StatusLabel tone={tones[area.status]}>
               {area.status}

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowUpRight, Award } from "lucide-react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -42,7 +43,7 @@ export function CertificatesPreview({
       ) : (
         <>
           <ul className="border-t border-border">
-            {items.map((certificate) => {
+            {items.map((certificate, index) => {
               const meta = [
                 certificate.issuer,
                 formatMonth(certificate.issueDate),
@@ -61,6 +62,8 @@ export function CertificatesPreview({
               return (
                 <li
                   key={certificate.id}
+                  data-reveal
+                  style={{ "--reveal-i": index } as CSSProperties}
                   className="grid grid-cols-[42px_minmax(0,1fr)] items-center gap-x-3.5 gap-y-2 border-b border-border py-[18px] min-[640px]:grid-cols-[46px_minmax(0,1fr)_auto] min-[640px]:gap-5 min-[640px]:py-5"
                 >
                   <span

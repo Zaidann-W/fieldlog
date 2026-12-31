@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -33,11 +34,15 @@ export function WriteUpsPreview({ items, total }: WriteUpsPreviewProps) {
         />
       ) : (
         <ul className="border-t border-border">
-          {items.map((item) => (
-            <li key={item.slug}>
+          {items.map((item, index) => (
+            <li
+              key={item.slug}
+              data-reveal
+              style={{ "--reveal-i": index } as CSSProperties}
+            >
               <Link
                 href={`/write-ups/${item.slug}`}
-                className="group grid grid-cols-[minmax(0,1fr)_18px] items-start gap-x-3 gap-y-2 border-b border-border py-[22px] transition-colors duration-200 hover:bg-[linear-gradient(90deg,transparent,var(--color-accent-soft)_12%,transparent_90%)] min-[640px]:grid-cols-[104px_minmax(0,1fr)_20px] min-[640px]:gap-x-5 min-[1080px]:grid-cols-[118px_minmax(0,1fr)_minmax(0,190px)_22px] min-[1080px]:gap-x-6"
+                className="row-accent group grid grid-cols-[minmax(0,1fr)_18px] items-start gap-x-3 gap-y-2 border-b border-border py-[22px] transition-colors duration-200 hover:bg-[linear-gradient(90deg,transparent,var(--color-accent-soft)_12%,transparent_90%)] min-[640px]:grid-cols-[104px_minmax(0,1fr)_20px] min-[640px]:gap-x-5 min-[1080px]:grid-cols-[118px_minmax(0,1fr)_minmax(0,190px)_22px] min-[1080px]:gap-x-6"
               >
                 <div className="col-start-1 row-start-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs leading-[1.5] text-text-muted min-[640px]:flex-col min-[640px]:items-start min-[640px]:gap-1">
                   <span>{item.date}</span>

@@ -22,7 +22,11 @@ export default function ContactPage() {
       />
 
       <div className="grid gap-12 py-10 min-[1024px]:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] min-[1024px]:gap-16 min-[1024px]:py-14">
-        <section aria-label="Kanal kontak" className="max-w-[560px]">
+        <section
+          data-reveal
+          aria-label="Kanal kontak"
+          className="max-w-[560px]"
+        >
           <p className="font-mono text-[10.5px] leading-[1.5] font-medium tracking-[0.08em] text-accent uppercase">
             {"// kanal"}
           </p>
@@ -39,6 +43,7 @@ export default function ContactPage() {
         </section>
 
         <aside
+          data-reveal
           aria-label="Informasi kontak"
           className="grid content-start gap-8 min-[1024px]:border-l min-[1024px]:border-border min-[1024px]:pl-10"
         >
