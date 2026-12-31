@@ -29,7 +29,7 @@ export function Navbar() {
           <Link
             href="/"
             aria-label="Beranda"
-            className="inline-flex min-h-11 items-baseline font-mono text-sm leading-none font-medium tracking-[-0.01em]"
+            className="inline-flex min-h-11 items-center font-mono text-sm leading-none font-medium tracking-[-0.01em]"
           >
             <span className="text-accent">~</span>
             <span className="text-text-muted">/</span>
