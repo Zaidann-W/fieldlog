@@ -27,7 +27,7 @@ export type SkillGroup = {
 // Identitas publik dari data yang diberikan pemilik. Field kosong tidak diisi karangan.
 export const site = {
   name: "Alif Zaidan Azmi",
-  handle: "alif",
+  handle: "stellar",
   role: "Cyber Security Enthusiast",
   tagline:
     "Catatan belajar cyber security dan CTF. Proses, temuan, dan pelajaran ditulis apa adanya.",
