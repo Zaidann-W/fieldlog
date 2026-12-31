@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { useSlidingIndicator } from "@/components/ui/useSlidingIndicator";
 
 export type CertificateGalleryImage = {
   src: string;
@@ -19,8 +20,10 @@ type CertificateGalleryProps = {
 
 export function CertificateGallery({ title, images }: CertificateGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const tabTrackRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const [activeIndex, setActiveIndex] = useState(0);
+  const tabIndicator = useSlidingIndicator(tabTrackRef, String(activeIndex));
   const multiple = images.length > 1;
   const active = images[activeIndex] ?? images[0];
 
@@ -136,15 +139,26 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
           {multiple ? (
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3 min-[640px]:px-6">
               <div
+                ref={tabTrackRef}
                 role="group"
                 aria-label="Pilih gambar"
-                className="flex flex-wrap gap-2"
+                className={`tab-track flex flex-wrap gap-2 ${
+                  tabIndicator ? "tabs-slide-ready" : ""
+                }`}
               >
+                {tabIndicator ? (
+                  <span
+                    aria-hidden="true"
+                    className="tab-indicator"
+                    style={tabIndicator}
+                  />
+                ) : null}
                 {images.map((image, index) => (
                   <button
                     key={image.src}
                     type="button"
                     aria-pressed={index === activeIndex}
+                    data-tab-active={index === activeIndex ? "true" : undefined}
                     onClick={() => setActiveIndex(index)}
                     className={`inline-flex h-11 items-center rounded-full border px-3.5 font-mono text-xs leading-none transition-colors duration-150 min-[640px]:h-8 ${
                       index === activeIndex

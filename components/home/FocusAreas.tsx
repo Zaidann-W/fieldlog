@@ -21,6 +21,7 @@ export function FocusAreas({ areas }: FocusAreasProps) {
     >
       <SectionHeading
         id="fokus-heading"
+        index="(01)"
         title="Yang sedang saya pelajari"
         description="Empat bidang yang sedang saya tekuni, dengan status jujur: aktif, latihan, atau masih dasar."
       />

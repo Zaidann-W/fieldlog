@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { FileText, SearchX, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -29,33 +30,90 @@ function writeUrl(nextQuery: string, nextTag: string) {
   window.history.replaceState(window.history.state, "", nextUrl);
 }
 
+function filterItems(items: WriteUpMeta[], query: string, tag: string) {
+  const needle = query.trim().toLowerCase();
+
+  return items.filter((item) => {
+    const matchesTag = tag === ALL_TAGS || item.tags.includes(tag);
+    const haystack =
+      `${item.title} ${item.description} ${item.tags.join(" ")}`.toLowerCase();
+    const matchesQuery = !needle || haystack.includes(needle);
+
+    return matchesTag && matchesQuery;
+  });
+}
+
+function sameResults(a: WriteUpMeta[], b: WriteUpMeta[]) {
+  return a.length === b.length && a.every((item, index) => item.slug === b[index].slug);
+}
+
 export function WriteUpExplorer({ items }: WriteUpExplorerProps) {
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
   const [activeTag, setActiveTag] = useState(ALL_TAGS);
+  const [rendered, setRendered] = useState(items);
+  const [exiting, setExiting] = useState(false);
+  const [version, setVersion] = useState(0);
+  const commitTimer = useRef<number | null>(null);
+  const renderedRef = useRef(rendered);
 
-  useEffect(() => {
-    function applyUrlSearch() {
-      const params = new URLSearchParams(window.location.search);
-      const nextQuery = params.get("q") ?? "";
-      setInput(nextQuery);
-      setQuery(nextQuery);
-      setActiveTag(params.get("tag") ?? ALL_TAGS);
+  const commitResults = useCallback((next: WriteUpMeta[], instant = false) => {
+    if (commitTimer.current !== null) window.clearTimeout(commitTimer.current);
+    if (!instant && sameResults(renderedRef.current, next)) return;
+
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (instant || reduced) {
+      renderedRef.current = next;
+      setRendered(next);
+      setExiting(false);
+      setVersion((current) => current + 1);
+      return;
     }
 
-    applyUrlSearch();
-    window.addEventListener("popstate", applyUrlSearch);
-    return () => window.removeEventListener("popstate", applyUrlSearch);
+    setExiting(true);
+    commitTimer.current = window.setTimeout(() => {
+      renderedRef.current = next;
+      setRendered(next);
+      setExiting(false);
+      setVersion((current) => current + 1);
+    }, 100);
   }, []);
+
+  useEffect(() => {
+    function applyUrlSearch(instant: boolean) {
+      const params = new URLSearchParams(window.location.search);
+      const nextQuery = params.get("q") ?? "";
+      const nextTag = params.get("tag") ?? ALL_TAGS;
+      setInput(nextQuery);
+      setQuery(nextQuery);
+      setActiveTag(nextTag);
+      commitResults(filterItems(items, nextQuery, nextTag), instant);
+    }
+
+    const onPopState = () => applyUrlSearch(false);
+    applyUrlSearch(true);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [items, commitResults]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const trimmed = input.trim();
       setQuery(trimmed);
       writeUrl(trimmed, activeTag);
+      commitResults(filterItems(items, trimmed, activeTag));
     }, 150);
     return () => window.clearTimeout(timer);
-  }, [input, activeTag]);
+  }, [input, activeTag, items, commitResults]);
+
+  useEffect(() => {
+    return () => {
+      if (commitTimer.current !== null) window.clearTimeout(commitTimer.current);
+    };
+  }, []);
 
   const tagOptions = useMemo(() => {
     const tags = Array.from(new Set(items.flatMap((item) => item.tags))).sort();
@@ -65,25 +123,16 @@ export function WriteUpExplorer({ items }: WriteUpExplorerProps) {
     ];
   }, [items]);
 
-  const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-
-    return items.filter((item) => {
-      const matchesTag =
-        activeTag === ALL_TAGS || item.tags.includes(activeTag);
-      const haystack =
-        `${item.title} ${item.description} ${item.tags.join(" ")}`.toLowerCase();
-      const matchesQuery = !needle || haystack.includes(needle);
-
-      return matchesTag && matchesQuery;
-    });
-  }, [items, query, activeTag]);
+  const filtered = useMemo(
+    () => filterItems(items, query, activeTag),
+    [items, query, activeTag],
+  );
 
   const hasFilter = query.trim().length > 0 || activeTag !== ALL_TAGS;
-  const featured = filtered.find((item) => item.featured);
+  const featured = rendered.find((item) => item.featured);
   const rest = featured
-    ? filtered.filter((item) => item.slug !== featured.slug)
-    : filtered;
+    ? rendered.filter((item) => item.slug !== featured.slug)
+    : rendered;
 
   function reset() {
     setInput("");
@@ -166,8 +215,8 @@ export function WriteUpExplorer({ items }: WriteUpExplorerProps) {
         </div>
       </div>
 
-      <div key={`${query}|${activeTag}`} className="results-enter">
-        {filtered.length === 0 ? (
+      <div className={exiting ? "results-exit" : undefined}>
+        {rendered.length === 0 ? (
           <EmptyState
             icon={SearchX}
             title="Tidak ada hasil"
@@ -181,10 +230,26 @@ export function WriteUpExplorer({ items }: WriteUpExplorerProps) {
         ) : (
           <div className="grid grid-cols-1 gap-4 min-[640px]:grid-cols-2 min-[1080px]:grid-cols-3">
             {featured ? (
-              <WriteUpCard item={featured} featured headingLevel="h2" />
+              <div
+                key={`${version}-${featured.slug}`}
+                className="row-enter"
+                style={{ "--row-i": 0 } as CSSProperties}
+              >
+                <WriteUpCard item={featured} featured headingLevel="h2" />
+              </div>
             ) : null}
-            {rest.map((item) => (
-              <WriteUpCard key={item.slug} item={item} headingLevel="h2" />
+            {rest.map((item, index) => (
+              <div
+                key={`${version}-${item.slug}`}
+                className="row-enter"
+                style={
+                  {
+                    "--row-i": Math.min(index + (featured ? 1 : 0), 8),
+                  } as CSSProperties
+                }
+              >
+                <WriteUpCard item={item} headingLevel="h2" />
+              </div>
             ))}
           </div>
         )}

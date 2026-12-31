@@ -46,7 +46,7 @@ export default function AboutPage() {
         >
           <SectionHeading
             id="pendidikan-heading"
-            index="01"
+            index="(01)"
             title="Pendidikan"
           />
           <p
@@ -63,7 +63,7 @@ export default function AboutPage() {
         >
           <SectionHeading
             id="latar-heading"
-            index="02"
+            index="(02)"
             title="Latar belakang"
           />
           <div
@@ -82,7 +82,7 @@ export default function AboutPage() {
         >
           <SectionHeading
             id="minat-heading"
-            index="03"
+            index="(03)"
             title="Bidang yang menarik"
           />
           <ul className="border-t border-border">
@@ -110,7 +110,7 @@ export default function AboutPage() {
         >
           <SectionHeading
             id="skill-heading"
-            index="04"
+            index="(04)"
             title="Skill & teknologi"
           />
           <div className="grid gap-6 min-[640px]:grid-cols-3 min-[640px]:gap-5">
@@ -132,7 +132,7 @@ export default function AboutPage() {
         >
           <SectionHeading
             id="filosofi-heading"
-            index="05"
+            index="(05)"
             title="Filosofi belajar"
           />
           <blockquote

@@ -132,10 +132,10 @@
   animation: page-in 0.5s var(--ease-out) both;
 }
 
-@keyframes results-in {
+@keyframes header-line-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -143,8 +143,67 @@
   }
 }
 
-.results-enter {
-  animation: results-in 0.28s var(--ease-out) both;
+.header-title {
+  animation: header-line-in 0.42s var(--ease-out) 0.03s both;
+}
+
+.header-desc {
+  animation: header-line-in 0.42s var(--ease-out) 0.1s both;
+}
+
+.header-meta {
+  animation: header-line-in 0.42s var(--ease-out) 0.17s both;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.row-enter {
+  animation: row-in 0.26s var(--ease-out) both;
+  animation-delay: calc(var(--row-i, 0) * 35ms);
+}
+
+.results-exit {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.1s ease-out,
+    transform 0.1s ease-out;
+}
+
+.tab-track {
+  position: relative;
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  border: 1px solid var(--color-accent-dim);
+  background: var(--color-accent-soft);
+  transition: transform 0.26s var(--ease-out);
+}
+
+.tab-track > li:not(.tab-indicator),
+.tab-track > button {
+  position: relative;
+  z-index: 1;
+}
+
+.tab-track.tabs-slide-ready [data-tab-active="true"] {
+  background-color: transparent;
+  border-color: transparent;
 }
 
 @keyframes reveal-up {
@@ -302,7 +361,14 @@
 }
 
 @media print {
-  [data-reveal] {
+  [data-reveal],
+  .page-enter,
+  .header-title,
+  .header-desc,
+  .header-meta,
+  .row-enter,
+  .log-line,
+  .mobile-nav-enter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

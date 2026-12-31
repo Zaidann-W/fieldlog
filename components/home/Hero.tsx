@@ -46,12 +46,15 @@ export function Hero({
 
   return (
     <section aria-label="Perkenalan">
-      <div className="home-hero-rule flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border py-3.5 font-mono text-[11px] leading-[1.4] tracking-[0.01em] text-text-muted min-[640px]:text-xs">
+      <div className="home-hero-rule grid gap-x-5 gap-y-1 border-b border-border py-3.5 font-mono text-[11px] leading-[1.4] tracking-[0.06em] text-text-muted uppercase min-[640px]:text-xs min-[900px]:grid-cols-[1fr_auto_1fr]">
         <span>
           <b className="font-medium text-text-secondary">LOG</b> / {date} · sesi
           belajar
         </span>
-        <span className="inline-flex items-center gap-2 text-accent">
+        <span className="min-[900px]:border-l min-[900px]:border-border min-[900px]:pl-5">
+          Jakarta / {time} WIB
+        </span>
+        <span className="inline-flex items-center gap-2 text-accent min-[900px]:justify-self-end min-[900px]:border-l min-[900px]:border-border min-[900px]:pl-5">
           <span
             aria-hidden="true"
             className="inline-block h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_0_3px_var(--color-accent-soft)]"

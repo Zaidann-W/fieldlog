@@ -21,6 +21,7 @@ export function WriteUpsPreview({ items, total }: WriteUpsPreviewProps) {
     >
       <SectionHeading
         id="catatan-belajar-heading"
+        index="(03)"
         title="Catatan belajar"
         description="Proses, keputusan, dan pelajaran dari lab serta CTF. Yang gagal ikut dicatat."
         action={{ label: `semua write-up (${total})`, href: "/write-ups" }}

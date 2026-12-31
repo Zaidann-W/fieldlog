@@ -41,7 +41,7 @@ export function Navbar() {
 
           <nav
             aria-label="Navigasi utama"
-            className="hidden items-center gap-[30px] min-[900px]:flex"
+            className="hidden items-center gap-1 rounded-full border border-border bg-surface/70 p-1 min-[900px]:flex"
           >
             {primaryNav.map((item) => {
               const active = isActive(pathname, item.href);
@@ -50,17 +50,12 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex items-baseline text-sm leading-none transition-colors duration-150 ${
+                  className={`inline-flex h-[30px] items-center rounded-full px-3.5 font-mono text-xs leading-none transition-colors duration-150 ${
                     active
-                      ? "text-accent"
+                      ? "bg-accent-soft text-accent"
                       : "text-text-secondary hover:text-text"
                   }`}
                 >
-                  {active ? (
-                    <span aria-hidden="true" className="font-mono text-xs">
-                      &gt;&nbsp;
-                    </span>
-                  ) : null}
                   {item.label}
                 </Link>
               );

@@ -19,6 +19,9 @@ export function JourneyPreview({ items, writeUpTitles }: JourneyPreviewProps) {
     >
       <div className="grid gap-9 min-[900px]:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] min-[900px]:gap-11 min-[1080px]:gap-[72px]">
         <div data-reveal>
+          <p className="mb-2.5 font-mono text-xs leading-[1.5] tracking-[0.08em] text-accent uppercase">
+            (02)
+          </p>
           <h2
             id="journey-preview-heading"
             className="max-w-[13ch] text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.028em] text-text"
