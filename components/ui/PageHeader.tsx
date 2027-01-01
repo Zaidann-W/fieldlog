@@ -17,7 +17,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <header
-      className={`border-b border-border py-12 min-[900px]:py-16 ${className}`}
+      className={`border-b border-border pt-10 pb-8 min-[900px]:pt-14 min-[900px]:pb-10 ${className}`}
     >
       <h1 className="header-title text-[clamp(2.25rem,4.6vw,3.375rem)] leading-[1.06] font-semibold tracking-[-0.032em] text-text">
         {title}
