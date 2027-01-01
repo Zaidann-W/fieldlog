@@ -95,7 +95,7 @@ export function LogPanel({ name, role, entries, date, time }: LogPanelProps) {
       <div className="flex items-center gap-3.5 border-t border-border bg-surface-2 px-[18px] py-3.5">
         <Avatar name={name} src="/avatar.webp" size="md" />
         <b className="font-mono text-[11px] leading-[1.5] font-medium tracking-[0.06em] text-text-muted uppercase">
-          Avatar
+          ~/stellar
         </b>
       </div>
     </aside>
