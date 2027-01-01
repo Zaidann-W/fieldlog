@@ -77,13 +77,13 @@ export default function HomePage() {
           items={journey.slice(0, 3)}
           writeUpTitles={writeUpTitles}
         />
-        <CertificatesPreview
-          items={certificates.slice(0, 3)}
-          total={certificates.length}
-        />
         <ToolsPreview
           items={tools.slice(0, 3)}
           total={tools.length}
+        />
+        <CertificatesPreview
+          items={certificates.slice(0, 3)}
+          total={certificates.length}
         />
       </Container>
 

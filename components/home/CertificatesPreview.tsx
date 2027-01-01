@@ -25,7 +25,7 @@ export function CertificatesPreview({
     >
       <SectionHeading
         id="sertifikat-preview-heading"
-        index="(04)"
+        index="(05)"
         title="Bukti eksternal"
         description="Sertifikat, penghargaan, dan bukti pembelajaran yang sudah dikumpulkan."
         action={

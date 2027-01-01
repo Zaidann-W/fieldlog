@@ -17,7 +17,7 @@ export function ToolsPreview({ items, total }: ToolsPreviewProps) {
     >
       <SectionHeading
         id="tools-preview-heading"
-        index="(05)"
+        index="(04)"
         title="Tools siap pakai"
         description="Artefak CLI dan web untuk triage CTF. Bisa langsung diunduh atau dicoba."
         action={
@@ -40,13 +40,13 @@ export function ToolsPreview({ items, total }: ToolsPreviewProps) {
               key={tool.id}
               data-reveal
               style={{ "--reveal-i": index } as CSSProperties}
-              className="grid gap-2 border-b border-border py-[22px] min-[640px]:grid-cols-[84px_minmax(0,1fr)_auto] min-[640px]:gap-5"
+              className="group grid gap-2 border-b border-border py-[22px] transition-colors duration-200 hover:bg-[linear-gradient(90deg,transparent,var(--color-accent-soft)_10%,transparent_88%)] min-[640px]:grid-cols-[84px_minmax(0,1fr)_auto] min-[640px]:gap-5"
             >
               <span className="font-mono text-xs leading-[1.8] text-accent">
                 {tool.form === "cli" ? "CLI" : "WEB"}
               </span>
               <div className="min-w-0">
-                <h3 className="text-[18px] leading-[1.4] font-medium tracking-[-0.012em] text-text">
+                <h3 className="text-[18px] leading-[1.4] font-medium tracking-[-0.012em] text-text transition-colors duration-150 group-hover:text-accent">
                   {tool.name}
                 </h3>
                 <p className="mt-1.5 max-w-[62ch] text-[14.5px] leading-[1.65] text-text-secondary">
