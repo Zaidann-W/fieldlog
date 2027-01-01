@@ -59,7 +59,7 @@ export function CertificateGallery({ title, images }: CertificateGalleryProps) {
           sizes="(min-width: 1080px) 360px, (min-width: 640px) 45vw, 100vw"
           className="object-contain transition-transform duration-300 ease-out group-hover:scale-[1.015]"
         />
-        <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded border border-white/15 bg-[#0A0D0B]/85 px-2 py-1 font-mono text-[10px] leading-none tracking-[0.04em] text-white uppercase">
+        <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded border border-white/15 bg-[#0C0B0A]/85 px-2 py-1 font-mono text-[10px] leading-none tracking-[0.04em] text-white uppercase">
           <Expand className="h-3 w-3" aria-hidden="true" />
           {multiple ? `${images.length} gambar` : "Perbesar"}
         </span>

@@ -10,7 +10,7 @@ const base =
 const variants: Record<ButtonVariant, string> = {
   accent:
     "h-[46px] bg-accent px-[22px] text-[14.5px] font-semibold text-on-accent hover:bg-accent-hover",
-  ink: "h-[46px] bg-on-accent px-[22px] text-[14.5px] font-semibold text-accent hover:bg-[#142a09]",
+  ink: "h-[46px] bg-on-accent px-[22px] text-[14.5px] font-semibold text-accent hover:bg-[#2a1d10]",
   outline:
     "h-[46px] border border-border-strong px-[22px] text-[14.5px] text-text hover:border-accent-dim hover:text-accent",
   text: "h-[46px] px-0 text-[14.5px] text-text-secondary hover:text-accent",
