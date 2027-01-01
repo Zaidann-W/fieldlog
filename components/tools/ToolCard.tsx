@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Tag } from "@/components/ui/Tag";
 import { TerminalBlock } from "@/components/ui/TerminalBlock";
 import type { Tool } from "@/types/content";
@@ -64,7 +65,12 @@ export function ToolCard({ tool, revealIndex = 0 }: ToolCardProps) {
       </div>
 
       <h2 className="mt-3 text-[1.35rem] leading-[1.2] font-semibold tracking-[-0.02em] text-text">
-        {tool.name}
+        <Link
+          href={`/tools/${tool.id}`}
+          className="transition-colors duration-150 hover:text-accent"
+        >
+          {tool.name}
+        </Link>
       </h2>
       <p className="mt-2.5 text-[14.5px] leading-[1.65] text-text-secondary">
         {tool.summary}
@@ -87,18 +93,25 @@ export function ToolCard({ tool, revealIndex = 0 }: ToolCardProps) {
 
       <div className="mt-auto pt-6">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border pt-3">
-          {links.map((link, index) => (
+          <Link
+            href={`/tools/${tool.id}`}
+            aria-label={`Detail ${tool.name}`}
+            className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-xs leading-none text-accent transition-colors duration-150 hover:text-accent-hover"
+          >
+            Detail
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-[3px]"
+              aria-hidden="true"
+            />
+          </Link>
+          {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={link.ariaLabel}
-              className={`group inline-flex min-h-11 items-center gap-1.5 font-mono text-xs leading-none transition-colors duration-150 ${
-                index === 0
-                  ? "text-text hover:text-accent"
-                  : "text-text-secondary hover:text-accent"
-              }`}
+              className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-xs leading-none text-text-secondary transition-colors duration-150 hover:text-accent"
             >
               {link.label}
               <ArrowUpRight

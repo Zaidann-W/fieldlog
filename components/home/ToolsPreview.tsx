@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Wrench } from "lucide-react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -47,7 +48,9 @@ export function ToolsPreview({ items, total }: ToolsPreviewProps) {
               </span>
               <div className="min-w-0">
                 <h3 className="text-[18px] leading-[1.4] font-medium tracking-[-0.012em] text-text transition-colors duration-150 group-hover:text-accent">
-                  {tool.name}
+                  <Link href={`/tools/${tool.id}`} className="inline-block">
+                    {tool.name}
+                  </Link>
                 </h3>
                 <p className="mt-1.5 max-w-[62ch] text-[14.5px] leading-[1.65] text-text-secondary">
                   {tool.summary}

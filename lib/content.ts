@@ -164,3 +164,7 @@ export function getCertificates(): Certificate[] {
 export function getTools(): Tool[] {
   return [...tools];
 }
+
+export function getTool(id: string): Tool | null {
+  return tools.find((tool) => tool.id === id) ?? null;
+}

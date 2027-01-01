@@ -191,6 +191,22 @@ export const toolSchema = z
       .min(2, "minimal 2 baris contoh")
       .max(4, "maksimal 4 baris contoh"),
     usageNote: z.string().min(3).max(160).optional(),
+    problem: z.string().min(20, "minimal 20 karakter").max(360, "maksimal 360 karakter").optional(),
+    howItWorks: z
+      .array(z.string().min(10, "minimal 10 karakter").max(180, "maksimal 180 karakter"))
+      .min(2, "minimal 2 poin")
+      .max(5, "maksimal 5 poin")
+      .optional(),
+    exampleOutput: z
+      .string()
+      .min(10, "minimal 10 karakter")
+      .max(900, "maksimal 900 karakter")
+      .optional(),
+    limitations: z
+      .array(z.string().min(10, "minimal 10 karakter").max(180, "maksimal 180 karakter"))
+      .min(1, "minimal 1 batasan")
+      .max(4, "maksimal 4 batasan")
+      .optional(),
   })
   .strict();
 

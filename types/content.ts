@@ -88,6 +88,10 @@ export type Tool = {
   demo?: string;
   usage: ToolUsageLine[];
   usageNote?: string;
+  problem?: string;
+  howItWorks?: string[];
+  exampleOutput?: string;
+  limitations?: string[];
 };
 
 export type TocItem = {
