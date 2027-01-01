@@ -135,6 +135,7 @@ export const site = {
     { label: "About", href: "/about" },
     { label: "Journey", href: "/journey" },
     { label: "Write-ups", href: "/write-ups" },
+    { label: "Tools", href: "/tools" },
     { label: "Certificates", href: "/certificates" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],

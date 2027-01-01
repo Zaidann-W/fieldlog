@@ -4,6 +4,7 @@ import { cache } from "react";
 import matter from "gray-matter";
 import { certificates } from "@/content/data/certificates";
 import { journey } from "@/content/data/journey";
+import { tools } from "@/content/data/tools";
 import {
   assertWriteUpBody,
   ContentValidationError,
@@ -12,6 +13,7 @@ import {
 import type {
   Certificate,
   JourneyEntry,
+  Tool,
   WriteUp,
   WriteUpMeta,
 } from "@/types/content";
@@ -157,4 +159,8 @@ export function getJourney(): JourneyEntry[] {
 
 export function getCertificates(): Certificate[] {
   return sortByDateDesc(certificates);
+}
+
+export function getTools(): Tool[] {
+  return [...tools];
 }

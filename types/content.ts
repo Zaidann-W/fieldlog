@@ -63,6 +63,33 @@ export type Certificate = {
   documentation?: CertificateDocumentation[];
 };
 
+export type ToolCategory = "reverse" | "binary" | "forensic" | "web";
+export type ToolForm = "cli" | "web";
+export type ToolStatus = "active" | "experimental";
+
+export type ToolUsageLine = {
+  prompt?: string;
+  text: string;
+  tone?: "default" | "muted" | "accent" | "warning" | "danger";
+};
+
+export type Tool = {
+  id: string;
+  name: string;
+  category: ToolCategory;
+  form: ToolForm;
+  stack: string;
+  status: ToolStatus;
+  summary: string;
+  tags: string[];
+  github: string;
+  download?: string;
+  downloadLabel?: string;
+  demo?: string;
+  usage: ToolUsageLine[];
+  usageNote?: string;
+};
+
 export type TocItem = {
   id: string;
   text: string;

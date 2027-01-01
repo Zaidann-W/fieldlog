@@ -4,10 +4,11 @@ import { FocusAreas } from "@/components/home/FocusAreas";
 import { Hero } from "@/components/home/Hero";
 import { JourneyPreview } from "@/components/home/JourneyPreview";
 import { LatestBar } from "@/components/home/LatestBar";
+import { ToolsPreview } from "@/components/home/ToolsPreview";
 import { WriteUpsPreview } from "@/components/home/WriteUpsPreview";
 import { ContactCTA } from "@/components/ui/ContactCTA";
 import { Container } from "@/components/ui/Container";
-import { getCertificates, getJourney, getWriteUps } from "@/lib/content";
+import { getCertificates, getJourney, getTools, getWriteUps } from "@/lib/content";
 import { site } from "@/lib/site";
 import { serializeJsonLd } from "@/lib/utils";
 
@@ -21,6 +22,7 @@ export default function HomePage() {
   const writeUps = getWriteUps();
   const journey = getJourney();
   const certificates = getCertificates();
+  const tools = getTools();
 
   const latestWriteUp = writeUps[0];
   const journalPreview = journey.slice(0, 2);
@@ -78,6 +80,10 @@ export default function HomePage() {
         <CertificatesPreview
           items={certificates.slice(0, 3)}
           total={certificates.length}
+        />
+        <ToolsPreview
+          items={tools.slice(0, 3)}
+          total={tools.length}
         />
       </Container>
 

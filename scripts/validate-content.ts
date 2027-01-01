@@ -2,6 +2,7 @@ import {
   getAllWriteUps,
   getCertificates,
   getJourney,
+  getTools,
 } from "../lib/content";
 
 function assertUnique(values: string[], label: string) {
@@ -21,6 +22,7 @@ function main() {
   const featured = published.filter((writeUp) => writeUp.featured);
   const journey = getJourney();
   const certificates = getCertificates();
+  const tools = getTools();
 
   if (featured.length > 1) {
     throw new Error(
@@ -40,6 +42,10 @@ function main() {
     writeUps.map((writeUp) => writeUp.slug),
     "content/write-ups: slug",
   );
+  assertUnique(
+    tools.map((tool) => tool.id),
+    "content/data/tools.ts: id",
+  );
 
   console.log(
     [
@@ -47,6 +53,7 @@ function main() {
       `${writeUps.length} write-up (${published.length} published, ${writeUps.length - published.length} draft).`,
       `${journey.length} journey.`,
       `${certificates.length} certificate.`,
+      `${tools.length} tool.`,
     ].join(" "),
   );
 }

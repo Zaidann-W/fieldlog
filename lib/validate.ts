@@ -161,8 +161,42 @@ export const certificateSchema = z
   })
   .strict();
 
+export const toolSchema = z
+  .object({
+    id: slug,
+    name: z.string().min(2, "minimal 2 karakter").max(60, "maksimal 60 karakter"),
+    category: z.enum(["reverse", "binary", "forensic", "web"]),
+    form: z.enum(["cli", "web"]),
+    stack: z.string().min(2, "minimal 2 karakter").max(30, "maksimal 30 karakter"),
+    status: z.enum(["active", "experimental"]),
+    summary: z
+      .string()
+      .min(20, "minimal 20 karakter")
+      .max(220, "maksimal 220 karakter"),
+    tags,
+    github: httpsUrl,
+    download: httpsUrl.optional(),
+    downloadLabel: z.string().min(2).max(30).optional(),
+    demo: httpsUrl.optional(),
+    usage: z
+      .array(
+        z
+          .object({
+            prompt: z.string().min(1).max(4).optional(),
+            text: z.string().min(1, "command tidak boleh kosong").max(110, "maksimal 110 karakter"),
+            tone: z.enum(["default", "muted", "accent", "warning", "danger"]).optional(),
+          })
+          .strict(),
+      )
+      .min(2, "minimal 2 baris contoh")
+      .max(4, "maksimal 4 baris contoh"),
+    usageNote: z.string().min(3).max(160).optional(),
+  })
+  .strict();
+
 export const journeyCollectionSchema = z.array(journeyEntrySchema);
 export const certificateCollectionSchema = z.array(certificateSchema);
+export const toolCollectionSchema = z.array(toolSchema);
 
 type ValidationIssue = {
   path: PropertyKey[];
