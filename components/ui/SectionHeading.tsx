@@ -34,6 +34,7 @@ export function SectionHeading({
           className="text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.028em] text-text"
         >
           {title}
+          <span className="heading-line" aria-hidden="true" />
         </h2>
       </div>
       {description || action ? (

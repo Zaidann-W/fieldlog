@@ -65,16 +65,16 @@ export function CertificatesPreview({
                   key={certificate.id}
                   data-reveal
                   style={{ "--reveal-i": index } as CSSProperties}
-                  className="grid grid-cols-[42px_minmax(0,1fr)] items-center gap-x-3.5 gap-y-2 border-b border-border py-[18px] min-[640px]:grid-cols-[46px_minmax(0,1fr)_auto] min-[640px]:gap-5 min-[640px]:py-5"
+                  className="group grid grid-cols-[42px_minmax(0,1fr)] items-center gap-x-3.5 gap-y-2 border-b border-border py-[18px] transition-colors duration-200 hover:bg-[linear-gradient(90deg,transparent,var(--color-accent-soft)_10%,transparent_88%)] min-[640px]:grid-cols-[46px_minmax(0,1fr)_auto] min-[640px]:gap-5 min-[640px]:py-5"
                 >
                   <span
                     aria-hidden="true"
-                    className="grid h-[42px] w-[42px] place-items-center rounded-md border border-border-strong bg-surface font-mono text-[11px] leading-none font-medium tracking-[0.04em] text-text-secondary"
+                    className="grid h-[42px] w-[42px] place-items-center rounded-md border border-border-strong bg-surface font-mono text-[11px] leading-none font-medium tracking-[0.04em] text-text-secondary transition-[border-color,color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-accent-dim group-hover:text-accent"
                   >
                     {issuerInitials(certificate.issuer)}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-[17px] leading-[1.45] font-medium tracking-[-0.01em] text-text">
+                    <h3 className="text-[17px] leading-[1.45] font-medium tracking-[-0.01em] text-text transition-colors duration-150 group-hover:text-accent">
                       {certificate.title}
                     </h3>
                     <p className="mt-0.5 font-mono text-xs leading-[1.6] break-words text-text-muted">
