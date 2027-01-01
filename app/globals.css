@@ -113,8 +113,65 @@
   animation: rise 0.8s 0.16s var(--ease-out) both;
 }
 
+.home-log-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface);
+  pointer-events: none;
+  animation: hero3-wipe 0.85s var(--ease-out) 0.28s both;
+}
+
+@keyframes hero3-wipe {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(105%);
+  }
+}
+
 .home-latest {
   animation: rise 0.7s 0.36s var(--ease-out) both;
+}
+
+/* Hero 4: split shutter reveal (adapted, replaces single veil) */
+.hero4-shutter {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 50%;
+  background: var(--color-bg);
+}
+
+.hero4-shutter--top {
+  top: 0;
+  animation: hero4-top 0.95s var(--ease-out) 0.08s both;
+}
+
+.hero4-shutter--bottom {
+  bottom: 0;
+  animation: hero4-bottom 0.95s var(--ease-out) 0.08s both;
+}
+
+@keyframes hero4-top {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-105%);
+  }
+}
+
+@keyframes hero4-bottom {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(105%);
+  }
 }
 
 /* Hero 1: letter-mask intro (Aurela pattern, CSS only) */
@@ -415,7 +472,8 @@
   .row-enter,
   .log-line,
   .mobile-nav-enter,
-  .hero1-letter {
+  .hero1-letter,
+  .hero4-shutter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -616,6 +674,22 @@
   border-radius: var(--radius-lg);
 }
 
+/* Section heading accent line (text-animation pick) */
+.heading-line {
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out) 0.12s;
+}
+
+[data-reveal].is-visible .heading-line {
+  transform: scaleX(1);
+}
+
 @media (max-width: 899px) {
   .article-prose {
     margin-top: 30px;
@@ -626,6 +700,14 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero4-shutter {
+    display: none !important;
+  }
+
+  .home-log-panel::after {
+    display: none !important;
   }
 
   *,

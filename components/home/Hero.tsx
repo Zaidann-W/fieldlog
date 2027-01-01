@@ -61,7 +61,9 @@ export function Hero({
   let letterIndex = 0;
 
   return (
-    <section aria-label="Perkenalan">
+    <section aria-label="Perkenalan" className="relative overflow-hidden">
+      <div className="hero4-shutter hero4-shutter--top" aria-hidden="true" />
+      <div className="hero4-shutter hero4-shutter--bottom" aria-hidden="true" />
       <div className="home-hero-rule grid gap-x-5 gap-y-1 border-b border-border py-3.5 font-mono text-[11px] leading-[1.4] tracking-[0.06em] text-text-muted uppercase min-[640px]:text-xs min-[900px]:grid-cols-[1fr_auto_1fr]">
         <span>
           <b className="font-medium text-text-secondary">LOG</b> / {date} · sesi
