@@ -185,5 +185,39 @@ RELRO       Full     PT_GNU_RELRO + BIND_NOW.`,
         "Python 3.10+; tanpa dependency pihak ketiga.",
       ],
     },
+    {
+      id: "decoder",
+      name: "Decoder",
+      category: "web",
+      form: "web",
+      stack: "Next.js + React",
+      status: "active",
+      summary:
+        "Alat kecil untuk meng-encode dan decode beberapa format (base64, base32, hex, URL, ROT, dan XOR satu byte) sepenuhnya di browser tanpa backend.",
+      tags: ["web", "security", "ctf", "decode"],
+      github: "https://github.com/Zaidann-W",
+      demo: "https://tools-lab-9su.pages.dev",
+      usage: [
+        { text: "Run decode otomatis", tone: "muted" },
+        { prompt: "$", text: "buka https://tools-lab-9su.pages.dev/d/decoder" },
+      ],
+      usageNote:
+        "100% client-side. Semua pemrosesan terjadi di browser. Bisa dibagikan lewat hash URL.",
+      problem:
+        "Challenge CTF sering butuh decode encoding (base64, hex, dst) dan modifikasi karakter sebelum mengeksplorasi lebih lanjut.",
+      howItWorks: [
+        "Menerima input teks dari pengguna.",
+        "Mendeteksi otomatis format (base64/base32/hex/URL/ROT/XOR) dengan skor keamanan.",
+        "Menampilkan jalur terpilih dan confidence score.",
+        "Memungkinkan pemindahan ke mode manual untuk parameter kustom (key XOR, known plaintext).",
+      ],
+      exampleOutput: "Input: Wm14aFozdGhkWFJ2ZlE9PQ==\nOutput: flag{auto}\nLangkah: Base64 decode",
+      limitations: [
+        "Hanya mendukung decode (tidak ada encode).",
+        "XOR satu byte butuh key atau plaintext Known.",
+        "ROT dilewati jika input terlihat encoding kuat (base64/hex).",
+      ],
+    },
   ],
 );
+
